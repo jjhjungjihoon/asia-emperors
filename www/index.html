@@ -4596,6 +4596,174 @@
   }
   .tut-btn[hidden] { display: none; }
 
+  /* ══════════════════════════════════════════════════════════════════════
+     📐 가로 · 세로 레이아웃 개선 (2026-12-11)
+     ① 가로 공성전 : 왼쪽=전장 아레나+로그 / 오른쪽=조작·요약 2열 컴팩트
+     ② 가로 다중 칸 : 로비·장수·상점·외교 카드를 2열 그리드로
+     ③ 세로 지도 : SVG viewBox(680×460) 비율에 맞춰 위아래 검은 여백 제거
+     ④ 세로 외교 패널 : 앱 높이를 화면에 고정하고 패널 안에서 스크롤 → 엄지 높이
+     ⚠️ 몰입 모드(html[data-fs]/[data-rot])의 전체화면 규칙은 건드리지 않는다.
+     ══════════════════════════════════════════════════════════════════════ */
+
+  /* ── ③④ 세로 폰 : 지도 여백 제거 + 하단 패널을 엄지 높이로 ────────── */
+  @media (max-width: 599px) {
+    /* 지도 : 실제 지도 비율(680:460)로 높이를 잡아 위아래 검은 띠를 없앤다 */
+    html:not([data-fs="1"]):not([data-rot="1"]) .map-viewport {
+      height: auto; min-height: 0; aspect-ratio: 680 / 460; max-height: 46dvh;
+    }
+    /* '지도 크게' 는 화면 안에서 최대한 (아래 패널 몫은 남긴다) */
+    html:not([data-fs="1"]):not([data-rot="1"]) .map-wrap.expanded .map-viewport {
+      height: calc(100dvh - 250px); min-height: 240px; aspect-ratio: auto; max-height: none;
+    }
+    /* 앱을 화면 높이에 고정 — 지도에서 줄인 만큼 패널 전체가 위로 올라온다
+       (높이가 너무 작은 구형 폰은 기존처럼 페이지 스크롤을 남긴다) */
+    html:not([data-fs="1"]):not([data-rot="1"]) .side-col { min-height: 0; gap: 4px; }
+    /* 패널이 스크롤하므로 목록은 자체 스크롤을 풀어 한 번에 이어서 내린다 */
+    html:not([data-fs="1"]):not([data-rot="1"]) .list-stack { max-height: none; overflow: visible; }
+    /* 외교 카드는 두 칸 버튼이 있어도 누르기 좋게 최소 높이 확보 */
+    html:not([data-fs="1"]):not([data-rot="1"]) #diplomacyList .btn-sm { padding: 8px 4px; font-size: 11px; }
+  }
+
+  @media (max-width: 599px) and (min-height: 640px) {
+    html:not([data-fs="1"]):not([data-rot="1"]) .app {
+      height: 100dvh; max-height: 100dvh; overflow: hidden;
+      padding: 0 0 calc(6px + env(safe-area-inset-bottom));
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .main-grid {
+      flex: 1 1 auto; min-height: 0;
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .panel {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* ── ② 가로 폰 : 좁은 높이를 살려 다중 칸으로 배치 ─────────────────── */
+  @media (orientation: landscape) and (max-height: 620px) {
+    html:not([data-fs="1"]):not([data-rot="1"]) .app {
+      padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); gap: 5px;
+      height: 100dvh; max-height: 100dvh; overflow: hidden;
+    }
+    /* HUD 를 한 줄에 가깝게 슬림하게 — 지도가 화면에 다 들어오도록 */
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud { padding: 4px 8px; gap: 4px 6px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-name { font-size: 14.5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .seal { width: 27px; height: 27px; font-size: 13px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .pill { padding: 2px 7px; font-size: 10.5px; border-width: 1px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .btn-sm,
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .bgm-toggle { padding: 3px 7px; font-size: 10.5px; height: 24px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .power-bar { height: 5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .main-grid {
+      flex: 1 1 auto; min-height: 0;
+      grid-template-columns: minmax(0, 1fr) clamp(300px, 42vw, 520px);
+      grid-template-rows: minmax(0, 1fr); gap: 6px;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .map-wrap { min-height: 0; display: flex; flex-direction: column; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .map-viewport {
+      height: auto; flex: 1 1 auto; min-height: 130px;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .map-wrap.expanded .map-viewport { height: auto; flex: 1 1 auto; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .map-wrap.expanded .map-legend { display: none; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .side-col {
+      max-height: none; height: 100%; min-height: 0; gap: 5px;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .side-col .panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .panel-toggle-btn { padding: 4px 9px; margin-bottom: 4px; font-size: 11px; }
+    /* 탭 5칸 : 좁아져도 글자가 세로로 쪼개지지 않게 */
+    html:not([data-fs="1"]):not([data-rot="1"]) .tabs { gap: 3px; margin-bottom: 7px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .tab-btn { padding: 6px 2px; font-size: 10.5px; white-space: nowrap; }
+
+    /* 모드 로비 카드 — 세로로 길게 늘리지 않고 2×2 */
+    html:not([data-fs="1"]):not([data-rot="1"]) .mode-lobby { padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); gap: 7px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .ml-cards {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px; max-width: 780px; width: 100%; margin: 0 auto;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .ml-card { grid-template-columns: 38px minmax(0, 1fr) auto; padding: 8px 10px; gap: 8px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .ml-card .ml-icon { width: 38px; height: 38px; font-size: 19px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .ml-card .ml-name { font-size: 14px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .ml-card .ml-desc { font-size: 9.5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .ml-hero-actions { max-width: 780px; width: 100%; margin: 0 auto; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .ml-meta { max-width: 780px; width: 100%; margin: 0 auto; }
+
+    /* 외교 세력 카드 — 4세력을 한 눈에 보는 2열 (카드 안 버튼은 2×2 유지) */
+    html:not([data-fs="1"]):not([data-rot="1"]) #diplomacyList {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px; align-items: start; max-height: none; overflow: visible;
+    }
+    /* 장수·상점은 가로로 긴 행 카드라 한 열이 더 읽기 좋다 (패널이 넓어진 만큼 한 줄이 길게 쓰인다) */
+    html:not([data-fs="1"]):not([data-rot="1"]) #generalsList .hero-grid { grid-template-columns: 1fr; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hero-card { padding: 7px 9px; gap: 4px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hero-card .hero-avatar { width: 36px; height: 36px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #shopList .shop-hero-row { padding: 6px 7px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #diplomacyList .card-row { padding: 6px 7px; gap: 4px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #diplomacyList .card-row .btn-sm { padding: 5px 2px; font-size: 9.5px; }
+    /* 출진 · 징병 · 내정 3칸 / 증축 · 턴 종료 2칸은 한 줄 그대로 유지 */
+    html:not([data-fs="1"]):not([data-rot="1"]) .quick-acts .act-title { font-size: 12px; }
+    /* 장수 탭 : 안내 문구를 걷어 카드가 더 많이 보이게 */
+    html:not([data-fs="1"]):not([data-rot="1"]) #tab-gen > div:first-child { display: none; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #tab-gen .hero-sort-row { margin-bottom: 4px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hero-filter-row { margin-bottom: 4px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hf-chip,
+    html:not([data-fs="1"]):not([data-rot="1"]) .hero-sort { padding: 3px 8px; font-size: 10.5px; }
+
+    /* ── ① 공성전 : 왼쪽 전장 아레나 + 로그 / 오른쪽 조작·요약 (한 화면) ── */
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleBackdrop.open { padding: 5px 7px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleModalCard {
+      display: grid; width: 100%; max-width: min(99vw, 1180px);
+      height: 100%; max-height: 100%; margin: auto; padding: 8px 10px;
+      border-radius: 14px; overflow: hidden;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto;
+      column-gap: 10px; row-gap: 5px;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleModalCard > div:first-child { grid-area: 1 / 1 / 2 / 3; margin-bottom: 0 !important; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleModalCard > div:first-child h2 { font-size: 16px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleModalCard > div:first-child .terrain-badge { font-size: 9.5px; padding: 2px 7px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleSub { grid-area: 2 / 1 / 3 / 3; font-size: 10.5px; line-height: 1.25; margin: 0 !important; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleMeters { grid-area: 3 / 1 / 4 / 2; margin-bottom: 0; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleMeters .meter-top { font-size: 9px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleArenaSlot { grid-area: 4 / 1 / 7 / 2; min-height: 0; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleArenaSlot .arena {
+      height: 100%; max-width: none; margin: 0; border-radius: 11px;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleDetailLogs {
+      grid-area: 7 / 1 / 8 / 2; margin: 0; max-height: none; min-height: 30px;
+      font-size: 10.5px; padding: 4px 7px; gap: 2px;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .battle-top-acts {
+      grid-area: 3 / 2 / 4 / 3; margin: 0; gap: 4px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .battle-top-acts #btnResolveBattle {
+      grid-column: 1 / -1; margin: 0; padding: 5px 4px; font-size: 12px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .battle-top-acts .btn-sm {
+      padding: 5px 2px; font-size: 9.5px; line-height: 1.15;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) #btnUseHeroSkill { grid-area: 4 / 2 / 5 / 3; margin: 0; padding: 7px 8px; font-size: 11.5px; align-self: start; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleVsBox {
+      grid-area: 5 / 2 / 6 / 3; align-self: end; margin: 0; padding: 5px 7px; gap: 4px;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleVsBox .battle-portrait { width: 28px; height: 28px; border-radius: 7px; margin: 0 auto 1px; border-width: 1.5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleVsBox .battle-side-name { font-size: 12px; margin-top: 0; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleVsBox .battle-side-gen { display: none; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleVsBox .faction-badge { font-size: 9px; padding: 1px 5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleVsBox > .battle-side > div { font-size: 10px !important; margin-top: 0 !important; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleVsBox .battle-side-units,
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleVsBox .battle-special { display: none; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleVsBox .battle-vs-mid { font-size: 12px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleCounterBox { grid-area: 6 / 2 / 7 / 3; margin: 0; align-self: start; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleCounterBox .counter-guide { display: none; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleCounterBox .counter-adv { font-size: 9.5px; padding: 4px 6px; margin: 0; }
+    html:not([data-fs="1"]):not([data-rot="1"]) #battleTip { display: none; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .battle-actions { grid-area: 7 / 2 / 8 / 3; margin: 0; align-self: end; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .battle-actions #btnCloseBattleView { padding: 6px 8px !important; font-size: 11px !important; }
+  }
+
   /* i18n: 언어 선택 UI (엔진이 주입) */
 </style>
 </head>
