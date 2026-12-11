@@ -59,6 +59,8 @@ jobs:
 
       - name: 🤖 Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - name: 📦 SDK 패키지 · 라이선스
         run: |
