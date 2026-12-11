@@ -1,0 +1,15 @@
+{
+  "appId": "com.reako.cheonha",
+  "appName": "아시아 제왕전",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#0b0703"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

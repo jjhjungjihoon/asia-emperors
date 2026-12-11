@@ -1,0 +1,9 @@
+node_modules/
+android/
+.DS_Store
+npm-debug.log*
+*.log
+# 업로드 키는 절대 커밋하지 않는다
+*.jks
+*.keystore
+keystore-info.txt

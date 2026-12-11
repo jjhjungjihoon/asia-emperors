@@ -1,0 +1,23 @@
+{
+  "name": "cheonha-asia-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "아시아 제왕전 — Capacitor Android wrapper for the mini-app build",
+  "scripts": {
+    "sync": "bash scripts/sync-www.sh",
+    "inject:supabase": "node scripts/inject-supabase.js",
+    "add:android": "npx cap add android",
+    "prepare:android": "node scripts/setup-android.js",
+    "sync:android": "npx cap sync android",
+    "build:debug": "cd android && ./gradlew --no-daemon assembleDebug",
+    "build:release": "cd android && ./gradlew --no-daemon bundleRelease",
+    "build": "npm run sync && npm run inject:supabase && npm run sync:android && npm run build:debug && npm run build:release"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
