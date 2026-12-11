@@ -15,6 +15,7 @@ on:
     paths:
       - 'www/**'
       - 'scripts/**'
+      - 'android-res/**'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/build-android.yml'
@@ -113,6 +114,8 @@ jobs:
           find android/app/build/outputs/apk -name '*.apk' -exec ls -lh {} \;
           echo "── AAB ──"
           find android/app/build/outputs/bundle -name '*.aab' -exec ls -lh {} \;
+          echo "── APK 속 런처 아이콘 ──"
+          unzip -l android/app/build/outputs/apk/debug/*.apk | grep -E 'res/(mipmap|drawable)[^ ]*ic_launcher' || true
 
       - name: ⬆️ APK 업로드
         uses: actions/upload-artifact@v4

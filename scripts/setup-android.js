@@ -3,8 +3,10 @@
  *  🤖 `npx cap add android` 뒤에 한 번 돌려 Android 프로젝트를 손본다
  *
  *   1) android/variables.gradle — compileSdk / targetSdk (기본 35 · Play 요구)
- *   2) android/app/build.gradle — versionCode / versionName
- *   3) 서명
+ *   2) 앱 아이콘 — android-res/ 의 mipmap-* · values/ic_launcher_background.xml ·
+ *      mipmap-anydpi-v26/ 를 android/app/src/main/res/ 에 덮어쓴다(Capacitor 기본 아이콘 교체)
+ *   3) android/app/build.gradle — versionCode / versionName
+ *   4) 서명
  *        · secrets.ANDROID_KEYSTORE_BASE64 가 있으면 → 업로드 키로 릴리스 서명
  *        · 없으면 → 디버그 키로 서명 (설치·테스트용. Play 업로드에는 업로드 키 필요)
  *
@@ -32,6 +34,37 @@ const versionCode = String(parseInt(process.env.VERSION_CODE || '1', 10) || 1);
 const compileSdk = String(parseInt(process.env.COMPILE_SDK || '35', 10) || 35);
 const targetSdk = String(parseInt(process.env.TARGET_SDK || compileSdk, 10) || 35);
 
+// ── 0) 앱 아이콘 ─────────────────────────────────────────────
+// store/app_icon_512.png 에서 만든 런처 아이콘 세트(android-res/)를 res/ 에 그대로 덮어쓴다.
+//   · mipmap-{m,h,x,xx,xxx}dpi/ic_launcher.png · ic_launcher_round.png · ic_launcher_foreground.png
+//   · mipmap-anydpi-v26/ic_launcher.xml · ic_launcher_round.xml  (@color/ic_launcher_background + @mipmap/ic_launcher_foreground)
+//   · values/ic_launcher_background.xml
+const resDir = path.join(android, 'app', 'src', 'main', 'res');
+const iconSrc = path.join(root, 'android-res');
+
+function copyTree(from, to) {
+  let n = 0;
+  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    const src = path.join(from, entry.name);
+    const dst = path.join(to, entry.name);
+    if (entry.isDirectory()) {
+      fs.mkdirSync(dst, { recursive: true });
+      n += copyTree(src, dst);
+    } else {
+      fs.copyFileSync(src, dst);
+      n++;
+    }
+  }
+  return n;
+}
+
+if (fs.existsSync(iconSrc)) {
+  const count = copyTree(iconSrc, resDir);
+  console.log('✓ 앱 아이콘 — android-res/ → res/ (' + count + '개 파일: mipmap 5종 + anydpi-v26 + values)');
+} else {
+  console.warn('! android-res/ 가 없습니다 — Capacitor 기본 아이콘이 그대로 들어갑니다');
+}
+
 // ── 1) SDK 버전 ───────────────────────────────────────────────
 const varsPath = path.join(android, 'variables.gradle');
 if (fs.existsSync(varsPath)) {
@@ -42,7 +75,7 @@ if (fs.existsSync(varsPath)) {
   console.log('✓ variables.gradle — compileSdk', compileSdk, '· targetSdk', targetSdk);
 }
 
-// ── 2) 버전 · 3) 서명 ─────────────────────────────────────────
+// ── 2) 버전 · 4) 서명 ─────────────────────────────────────────
 const gradlePath = path.join(android, 'app', 'build.gradle');
 let g = fs.readFileSync(gradlePath, 'utf8');
 
@@ -79,7 +112,7 @@ fs.writeFileSync(gradlePath, g);
 console.log('✓ app/build.gradle — versionCode', versionCode, '· versionName', versionName,
   '· 서명', haveKey ? '업로드 키' : '디버그 키(테스트용)');
 
-// ── 4) applicationId 확인 ────────────────────────────────────
+// ── 5) applicationId 확인 ────────────────────────────────────
 if (!g.includes('com.reako.cheonha')) {
   console.warn('! applicationId 가 com.reako.cheonha 가 아닙니다 — capacitor.config.json 의 appId 를 확인하세요');
 }
