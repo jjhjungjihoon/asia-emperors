@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아시아 제왕전 공식 홈페이지</title>
+<meta name="description" content="아시아 제왕전 — 삼국지·조선·몽골 다섯 세력의 시대초월 턴제 거점 전략. 35명 영웅, 22개 거점, 일기토 아레나, 30턴 팀플레이. Reako.">
+<meta name="theme-color" content="#08060a">
+<meta property="og:title" content="아시아 제왕전 (Asia Emperors)">
+<meta property="og:description" content="삼국지·조선·몽골 다섯 세력의 시대초월 턴제 거점 전략. 지금 무료로 플레이하세요.">
+<meta property="og:image" content="assets/feature_graphic.jpg">
+<link rel="icon" type="image/webp" href="assets/app_icon.webp">
+<style>
+/* Bundled subsets so the page looks the same in the app and on the web.
+   Hahmlet (SIL Open Font License) · Pretendard (SIL Open Font License) */
+@font-face{font-family:'Hahmlet Web';src:url(assets/fonts/hahmlet-subset.woff) format('woff');
+  font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard Web';src:url(assets/fonts/pretendard-subset.woff) format('woff');
+  font-weight:100 900;font-style:normal;font-display:swap}
+/* ============ base ============ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --bg:#08060a;
+  --bg-2:#0c0908;
+  --panel:#130f0b;
+  --panel-2:#1a1410;
+  --line:rgba(220,176,104,.20);
+  --line-2:rgba(220,176,104,.42);
+  --gold:#e6bd75;
+  --gold-b:#ffdc9b;
+  --gold-d:#8d6325;
+  --red:#c8392f;
+  --red-l:#e8655a;
+  --ivory:#f5ecd9;
+  --muted:#a89684;
+  --muted-2:#7e6f60;
+  --wei:#4aa3d8;
+  --shu:#54b070;
+  --wu:#d05048;
+  --joseon:#8f6cd8;
+  --mongol:#e0902f;
+  --free:#c0ae99;
+  --serif:'Hahmlet Web','Hahmlet','Nanum Myeongjo','Noto Serif CJK KR','Noto Serif KR',Georgia,serif;
+  --sans:'Pretendard Web','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --wrap:1180px;
+}
+html[data-lang="en"]{--serif:'Bodoni Moda','Hahmlet Web','Hahmlet','Nanum Myeongjo',Georgia,serif}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ivory);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.18;letter-spacing:-.01em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+::selection{background:rgba(230,189,117,.28);color:#fff}
+a:focus,button:focus{outline:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+
+/* ambient layers */
+#dust{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(70vw 50vw at 78% -6%, rgba(194,73,44,.13), transparent 62%),
+    radial-gradient(60vw 44vw at 8% 8%, rgba(230,189,117,.07), transparent 60%),
+    radial-gradient(130vw 70vw at 50% 122%, rgba(0,0,0,.55), transparent 62%);
+}
+main,footer,.nav{position:relative;z-index:1}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 22px}
+
+/* ============ typography helpers ============ */
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-d))}
+.eyebrow .num{color:var(--muted-2);letter-spacing:.2em}
+.sec{padding:clamp(64px,9vw,118px) 0;position:relative}
+.sec-head{max-width:640px;margin-bottom:clamp(28px,4vw,46px)}
+.sec-head h2{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(28px,4.6vw,46px);letter-spacing:-.015em;
+  background:linear-gradient(178deg,#fff6e4 8%,var(--gold-b) 46%,#c99850 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:15.5px;line-height:1.75;text-wrap:balance}
+.lead{text-wrap:pretty}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line-2) 18%,var(--line-2) 82%,transparent);
+  position:relative;max-width:var(--wrap);margin:0 auto}
+.rule::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;
+  transform:translateX(-50%) rotate(45deg);background:var(--gold-d);box-shadow:0 0 12px rgba(230,189,117,.5)}
+
+/* ============ nav ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;
+  transition:background .35s var(--ease),border-color .35s var(--ease),backdrop-filter .35s}
+.nav::before{content:"";position:absolute;inset:0;pointer-events:none;border-bottom:1px solid transparent;transition:border-color .35s}
+.nav.solid{background:rgba(8,6,10,.82);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%)}
+.nav.solid::before{border-bottom-color:var(--line)}
+.nav-in{max-width:var(--wrap);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:30px;height:30px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt b{font-size:12.5px;letter-spacing:.3em;color:var(--gold-b);font-weight:800}
+.brand-txt i{font-style:normal;font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-links a{font-size:13.5px;color:#d9c9b2;letter-spacing:.02em;position:relative;padding:6px 0;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a:hover,.nav-links a.on{color:var(--gold-b)}
+.nav-links a:hover::after,.nav-links a.on::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.nav-links + .nav-right{margin-left:0}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:rgba(255,255,255,.02)}
+.lang button{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted);padding:4px 9px;border-radius:999px;transition:.25s}
+.lang button.on{background:linear-gradient(180deg,var(--gold-b),#c99a4c);color:#241505}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold-b));
+  box-shadow:0 0 10px rgba(230,189,117,.6)}
+
+/* ============ buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border-radius:4px;font-weight:700;letter-spacing:.02em;line-height:1;
+  padding:15px 24px;font-size:14.5px;transition:transform .18s var(--ease),box-shadow .25s,filter .25s,background .25s;
+  border:1px solid transparent;white-space:nowrap}
+.btn svg{flex:none}
+.btn-gold{color:#231303;background:linear-gradient(180deg,#ffe6ad,var(--gold-b) 34%,#d5a350 72%,#b07f31);
+  box-shadow:0 10px 26px -10px rgba(230,189,117,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-gold:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 16px 34px -12px rgba(230,189,117,.85),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-ghost{border-color:var(--line-2);color:var(--ivory);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{background:rgba(230,189,117,.09);border-color:var(--gold);transform:translateY(-2px)}
+.btn-xs{padding:9px 14px;font-size:12.5px;border-radius:3px}
+@media (max-width:860px){.nav-links{display:none}.nav-right{margin-left:auto}}
+@media (max-width:420px){.brand-txt i{display:none}.nav-in{gap:10px;padding:10px 16px}}
+@media (max-width:480px){
+  .cta{display:grid;grid-template-columns:1fr}
+  .cta .btn{width:100%}
+  .eyebrow{font-size:10.5px;letter-spacing:.18em}
+}
+@media (max-width:360px){.hero-meta{gap:14px}.hero-meta b{font-size:19px}}
+
+/* ============ hero ============ */
+.hero{position:relative;min-height:min(94vh,880px);min-height:min(94svh,880px);display:flex;flex-direction:column;
+  justify-content:center;padding:118px 0 54px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-8%;z-index:-2;
+  background:url(assets/feature_graphic.jpg) center/cover no-repeat;
+  filter:blur(34px) saturate(.85) brightness(.52);transform:scale(1.04);opacity:.9}
+.hero-vignette{position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(58% 62% at 74% 40%, rgba(230,189,117,.18), transparent 62%),
+    radial-gradient(46% 50% at 18% 22%, rgba(200,57,47,.14), transparent 66%),
+    linear-gradient(180deg, rgba(8,6,10,.72) 0%, rgba(8,6,10,.34) 38%, rgba(8,6,10,.86) 84%, var(--bg) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(230,189,117,.36),transparent)}
+.hero-in{display:grid;grid-template-columns:1.16fr .84fr;gap:clamp(20px,4vw,56px);align-items:center;position:relative}
+.hero-copy{min-width:0;animation:rise .9s var(--ease) both}
+.title{margin:0;font-family:var(--serif);font-weight:600;
+  font-size:clamp(46px,8.4vw,104px);line-height:1.02;letter-spacing:-.02em;
+  background:linear-gradient(174deg,#fffdf8 4%,#ffeec8 30%,#eac37c 62%,#c08c39 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.5)) drop-shadow(0 18px 44px rgba(0,0,0,.6))}
+html[data-lang="en"] .title{font-size:clamp(42px,7.4vw,92px);letter-spacing:.01em}
+.t-ko,.t-en{display:none}
+html[data-lang="ko"] .t-ko,html[data-lang="en"] .t-en{display:inline}
+.title-sub{margin-top:12px;font-size:clamp(11px,1.5vw,14px);font-weight:800;
+  letter-spacing:.52em;text-transform:uppercase;color:#c9a45c}
+html[data-lang="en"] .title-sub{letter-spacing:.46em;color:#a98b52}
+.lead{margin-top:22px;max-width:34em;color:#dccdb6;font-size:clamp(14.5px,1.5vw,17px);line-height:1.8}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:36px;padding-top:22px;
+  border-top:1px solid rgba(220,176,104,.14)}
+.hero-meta li{display:flex;align-items:baseline;gap:8px}
+.hero-meta b{font-family:var(--serif);font-size:26px;color:var(--gold-b);line-height:1;font-weight:600}
+.hero-meta span{font-size:11.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+
+.hero-art{position:relative;display:grid;place-items:center;min-height:clamp(240px,34vw,400px)}
+.icon-glow{position:absolute;width:min(78%,330px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,189,117,.46),rgba(200,57,47,.18) 46%,transparent 68%);
+  filter:blur(26px);animation:breathe 7s ease-in-out infinite}
+.icon-frame{position:relative;width:clamp(168px,21vw,252px);aspect-ratio:1;border-radius:26%;
+  padding:6px;background:linear-gradient(150deg,#f0cf8d,#8a5f22 38%,#f6e0ae 62%,#7d551c);
+  box-shadow:0 30px 66px -22px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5);
+  animation:float 8s ease-in-out infinite}
+.icon-frame img{width:100%;height:100%;border-radius:22%;object-fit:cover;display:block}
+.seal{position:absolute;left:calc(50% + clamp(52px,8.4vw,96px));bottom:6%;
+  width:clamp(38px,5vw,52px);aspect-ratio:1;display:grid;place-items:center;border-radius:6px;
+  font-family:var(--serif);font-size:clamp(20px,2.6vw,27px);color:#ffe9b8;
+  background:linear-gradient(180deg,#c93a30,#8c1f1a);
+  box-shadow:0 10px 24px -8px rgba(200,57,47,.8),inset 0 0 0 1px rgba(255,220,160,.34);
+  transform:rotate(-4deg)}
+.scroll-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+  width:22px;height:34px;border:1px solid rgba(230,189,117,.34);border-radius:12px;display:grid;place-items:center}
+.scroll-hint i{width:3px;height:7px;border-radius:2px;background:var(--gold);animation:wheel 1.9s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-5px)}40%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes breathe{0%,100%{opacity:.72;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+
+@media (max-width:900px){.hero{min-height:auto;padding:112px 0 58px}}
+@media (max-width:760px){
+  .hero{padding-top:104px;min-height:auto}
+  .hero-in{grid-template-columns:1fr;gap:26px}
+  .hero-art{order:-1;min-height:0;justify-items:start;padding-left:4px}
+  .icon-frame{width:clamp(112px,26vw,150px)}
+  .icon-glow{width:min(46%,170px);left:0}
+  .seal{left:calc(clamp(112px,26vw,150px) - 28px);right:auto;bottom:-8px;width:38px;font-size:19px;transform:rotate(-6deg)}
+  .hero-meta{gap:18px}
+  .hero-meta b{font-size:21px}
+  .scroll-hint{display:none}
+}
+
+/* ============ ticker ============ */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(19,15,11,.9),rgba(10,8,9,.9));
+  overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,#0a0809,transparent)}
+.ticker::after{right:0;background:linear-gradient(270deg,#0a0809,transparent)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:slide 44s linear infinite}
+.ticker-track span{display:flex;align-items:center;gap:26px;padding:14px 26px;
+  font-family:var(--serif);font-size:14px;letter-spacing:.34em;color:#c8ab77;white-space:nowrap}
+.ticker-track i{font-style:normal;color:var(--red-l);font-size:9px;letter-spacing:0}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============ modes ============ */
+.modes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mode{position:relative;border:1px solid var(--line);border-radius:6px;padding:26px 26px 24px;
+  background:
+    radial-gradient(120% 90% at 100% 0%,rgba(230,189,117,.09),transparent 58%),
+    linear-gradient(180deg,var(--panel-2),var(--panel));
+  overflow:hidden;transition:border-color .3s,transform .3s var(--ease),box-shadow .35s}
+.mode::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 24%)}
+.mode:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:0 24px 48px -28px rgba(0,0,0,.9)}
+.mode-num{position:absolute;top:8px;right:16px;font-family:var(--serif);font-size:64px;line-height:1;
+  color:rgba(230,189,117,.10);user-select:none}
+.mode-ico{width:38px;height:38px;display:grid;place-items:center;border-radius:6px;
+  border:1px solid var(--line-2);background:rgba(230,189,117,.07);margin-bottom:16px}
+.mode-ico svg{width:19px;height:19px;stroke:var(--gold-b);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mode h3{font-family:var(--serif);font-size:20px;color:#ffefd2;letter-spacing:0;position:relative}
+.mode-tag{margin-top:7px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#a98a55}
+.mode ul{margin-top:16px;display:grid;gap:9px}
+.mode li{position:relative;padding-left:16px;font-size:14px;color:#cbbba6;line-height:1.62}
+.mode li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;
+  transform:rotate(45deg);background:var(--gold-d)}
+@media (max-width:760px){.modes-grid{grid-template-columns:1fr}.mode{padding:22px 20px}}
+
+/* ============ heroes ============ */
+.factions{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%)}
+.factions::-webkit-scrollbar{display:none}
+.factions{min-width:0}
+.fbtn{display:inline-flex;align-items:center;gap:7px;flex:none;
+  padding:8px 15px;border-radius:999px;border:1px solid var(--line);
+  font-size:13.5px;color:#d2c2ad;background:rgba(255,255,255,.02);transition:.25s var(--ease)}
+.fbtn .dot{width:6px;height:6px;border-radius:50%;background:var(--fc,var(--gold));box-shadow:0 0 8px var(--fc,var(--gold))}
+.fbtn .cnt{font-size:10.5px;color:var(--muted-2);font-weight:800;letter-spacing:.04em}
+.fbtn:hover{border-color:var(--line-2);color:#fff}
+.fbtn.on{color:#231303;border-color:transparent;
+  background:linear-gradient(180deg,#ffe6ad,#d9a95b 70%,#c2943f);
+  box-shadow:0 8px 20px -10px rgba(230,189,117,.8)}
+.fbtn.on .cnt{color:#5b3d10}
+.fbtn.on .dot{background:#3a2405;box-shadow:none}
+.fblurb{min-height:2.9em;margin-bottom:22px;color:var(--muted);font-size:14.5px;max-width:52em;
+  display:flex;align-items:flex-start;gap:10px}
+.fblurb::before{content:"❝";color:var(--gold-d);font-size:16px;line-height:1.5}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.hcard{position:relative;display:flex;flex-direction:column;text-align:left;
+  border:1px solid rgba(220,176,104,.16);border-radius:5px;overflow:hidden;
+  background:linear-gradient(180deg,#171109,#0e0a07);
+  transition:transform .3s var(--ease),border-color .3s,box-shadow .35s;
+  animation:cardIn .42s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.hcard:hover{transform:translateY(-5px);border-color:rgba(230,189,117,.55);
+  box-shadow:0 26px 44px -26px rgba(0,0,0,.95),0 0 0 1px rgba(230,189,117,.16) inset}
+.hcard:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hart{position:relative;flex:1;min-height:0;aspect-ratio:1/.96;display:flex;align-items:flex-end;justify-content:center;
+  overflow:hidden}
+.hwm{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:0;
+  font-family:var(--serif);font-size:86px;line-height:1;color:var(--fc);opacity:.10;
+  user-select:none;pointer-events:none;letter-spacing:0}
+.hart::before{content:"";position:absolute;inset:auto 0 0 0;height:80%;
+  background:radial-gradient(60% 70% at 50% 96%,var(--fc,#e6bd75),transparent 68%);
+  opacity:.16;transition:opacity .3s}
+.hart img{position:relative;height:100%;width:auto;max-width:none;object-fit:contain;object-position:bottom;
+  transform:translateY(2px) scale(1.02);transition:transform .4s var(--ease);filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.hcard:hover .hart img{transform:translateY(0) scale(1.08)}
+.hcard:hover .hart::before{opacity:.30}
+.hgrade{position:absolute;top:7px;left:7px;z-index:2;width:21px;height:21px;display:grid;place-items:center;
+  font-size:11px;font-weight:900;border-radius:3px;color:#1b1004;
+  background:linear-gradient(180deg,#ffe3a6,#cf9c44);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.hgrade.a{background:linear-gradient(180deg,#eef0f2,#a9b0b7);color:#1a1d21}
+.hgrade.b{background:linear-gradient(180deg,#e6b68c,#a9764b);color:#231208}
+.hflag{position:absolute;top:7px;right:7px;z-index:2;min-width:20px;height:20px;padding:0 5px;
+  display:grid;place-items:center;border-radius:3px;font-size:10.5px;font-weight:800;
+  color:#0b0806;background:var(--fc);box-shadow:0 2px 6px rgba(0,0,0,.45);opacity:.94}
+.hbody{position:relative;z-index:2;padding:9px 10px 11px;border-top:1px solid rgba(220,176,104,.14);
+  background:linear-gradient(180deg,rgba(13,9,6,.55),rgba(9,6,4,.92))}
+.hbody b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-family:var(--serif);font-size:14.5px;font-weight:600;color:#fff0d4;line-height:1.25;letter-spacing:0}
+.hbody i{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcount{margin-top:20px;font-size:12px;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase}
+@media (max-width:520px){
+  .hgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .hbody b{font-size:13.5px}
+}
+
+/* ============ shots ============ */
+.srow{display:grid;gap:16px}
+.srow + .srow{margin-top:18px}
+.srow-tall{grid-template-columns:1fr 1fr;max-width:720px;margin:0 auto}
+.srow-wide{grid-template-columns:1fr 1fr}
+.shot{position:relative;margin:0;display:block}
+.shot-frame{position:relative;display:block;border:1px solid var(--line);border-radius:5px;overflow:hidden;
+  background:#0b0807;cursor:zoom-in;
+  transition:border-color .3s,transform .35s var(--ease),box-shadow .35s}
+.shot-frame img{width:100%;height:auto;display:block;
+  transition:transform .6s var(--ease),filter .4s}
+.shot:hover .shot-frame{border-color:var(--line-2);transform:translateY(-3px);box-shadow:0 28px 50px -30px #000}
+.shot:hover .shot-frame img{transform:scale(1.03);filter:brightness(1.06)}
+.shot figcaption{padding:12px 3px 0;font-size:12.5px;color:var(--muted);line-height:1.5;text-align:left}
+.shot figcaption b{display:block;font-family:var(--serif);font-size:15px;color:#ffeecb;margin-bottom:3px;font-weight:600;letter-spacing:0}
+.shot .zoom{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(8,6,5,.62);border:1px solid rgba(230,189,117,.34);
+  color:var(--gold-b);font-size:12px;opacity:0;transform:scale(.85);transition:.3s}
+.shot:hover .zoom{opacity:1;transform:none}
+@media (max-width:820px){
+  .srow-tall,.srow-wide{grid-template-columns:1fr;max-width:none}
+  .srow-wide .shot-frame img{aspect-ratio:16/7.4;object-fit:cover;object-position:center}
+}
+
+/* ============ download ============ */
+.dl{position:relative;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;
+  background:
+    radial-gradient(90% 120% at 82% 0%,rgba(230,189,117,.16),transparent 62%),
+    radial-gradient(70% 90% at 10% 100%,rgba(200,57,47,.14),transparent 60%),
+    linear-gradient(180deg,#171009,#0a0708)}
+.dl-in{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;padding:clamp(26px,4vw,52px)}
+.dl-copy h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,40px);line-height:1.22;
+  background:linear-gradient(178deg,#fff8ea,var(--gold-b) 48%,#c1904a);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.dl-copy p{margin-top:14px;color:var(--muted);font-size:15px;max-width:30em}
+.dl-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.dl-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  color:#dcc9ab;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.025)}
+.chip .k{color:var(--gold)}
+.note{margin-top:16px;font-size:12px;color:var(--muted-2);line-height:1.6}
+.dl-art{position:relative;display:grid;gap:12px}
+.banner{border:1px solid rgba(220,176,104,.28);border-radius:5px;overflow:hidden;
+  box-shadow:0 28px 60px -30px #000,0 0 0 1px rgba(0,0,0,.4)}
+.banner img{width:100%;height:auto;display:block}
+.icon-row{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);
+  border-radius:5px;background:rgba(255,255,255,.02)}
+.icon-row img{width:54px;height:54px;border-radius:13px}
+.icon-row div{min-width:0}
+.icon-row b{display:block;font-family:var(--serif);font-size:16px;color:#ffefd2;font-weight:600}
+.icon-row span{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+@media (max-width:820px){.dl-in{grid-template-columns:1fr;gap:24px}.dl-art{order:-1}}
+
+/* ============ footer ============ */
+footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(12,9,8,.6),#050405);
+  padding:clamp(40px,6vw,64px) 0 calc(28px + env(safe-area-inset-bottom))}
+.f-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+.f-brand .plate{display:inline-flex;padding:16px 20px 12px;border-radius:6px;margin-bottom:16px;
+  background:linear-gradient(180deg,#fbf5e8,#eee0c6);border:1px solid rgba(230,189,117,.45);
+  box-shadow:0 18px 40px -22px #000, inset 0 1px 0 rgba(255,255,255,.8)}
+.f-brand .plate img{width:104px;height:auto;display:block}
+.f-brand p{font-size:13.5px;color:var(--muted);max-width:26em;line-height:1.75}
+.f-col h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.f-col ul{display:grid;gap:10px;font-size:13.5px;color:#c9b8a2}
+.f-col a:hover,.f-col button:hover{color:var(--gold-b)}
+.f-col button{font-size:13.5px;color:#c9b8a2;text-align:left;padding:0;transition:color .2s}
+.mailrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mail{user-select:text;-webkit-user-select:text;color:#dccbb2}
+.hint{font-size:10.5px;letter-spacing:.06em;color:var(--muted-2);border:1px solid var(--line);
+  border-radius:3px;padding:1px 6px}
+.f-bot{margin-top:38px;padding-top:20px;border-top:1px solid rgba(220,176,104,.12);
+  display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;
+  font-size:11.5px;color:var(--muted-2);letter-spacing:.03em}
+@media (max-width:760px){.f-in{grid-template-columns:1fr;gap:26px}.f-brand .plate{padding:12px 14px 8px}.f-brand .plate img{width:76px}}
+
+/* ============ overlays ============ */
+.ov{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;
+  opacity:0;pointer-events:none;transition:opacity .28s}
+.ov[hidden]{display:none}
+.ov.open{opacity:1;pointer-events:auto}
+.ov-bg{position:absolute;inset:0;background:rgba(4,3,4,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ov-in{position:relative;max-height:calc(100vh - 36px);max-height:calc(100svh - 36px);overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--line-2);border-radius:8px;
+  background:linear-gradient(180deg,#161009,#0a0706);
+  box-shadow:0 40px 90px -30px #000;transform:translateY(14px) scale(.99);transition:transform .3s var(--ease)}
+.ov.open .ov-in{transform:none}
+.ov-x{position:absolute;top:10px;right:10px;z-index:5;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(8,6,5,.7);border:1px solid var(--line);
+  color:var(--gold-b);font-size:14px}
+.ov-x:hover{border-color:var(--gold);background:rgba(230,189,117,.12)}
+
+/* hero sheet */
+#heroSheet .ov-in{width:min(780px,100%);display:grid;grid-template-columns:330px 1fr;overflow:hidden}
+.hs-art{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+  background:radial-gradient(70% 60% at 50% 88%,var(--fc,#e6bd75),transparent 68%),
+             linear-gradient(180deg,#1b130b,#0b0806)}
+.hs-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,9,7,.55),rgba(12,9,7,.86));z-index:0}
+.hs-art img{z-index:1}
+.hs-art img{position:relative;height:min(420px,52vh);height:min(420px,52svh);width:auto;object-fit:contain;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.65));animation:rise .5s var(--ease) both}
+.hs-info{padding:26px clamp(20px,3vw,30px) 22px;min-width:0}
+.hs-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hs-flag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.1em;
+  padding:3px 9px;border-radius:3px;color:#0b0806;background:var(--fc,var(--gold))}
+.hs-grade{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold-b);
+  border:1px solid var(--line-2);border-radius:3px;padding:3px 8px}
+.hs-info h2{font-family:var(--serif);font-size:30px;color:#fff1d6;font-weight:600}
+.hs-role{margin-top:6px;font-size:13px;color:var(--gold);letter-spacing:.06em}
+.stats{margin-top:20px;display:grid;gap:11px}
+.stat{display:grid;grid-template-columns:34px 1fr 30px;align-items:center;gap:10px;font-size:11.5px;color:var(--muted)}
+.stat b{font-size:12.5px;color:#f0dfc2;text-align:right;font-weight:700}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:2px;
+  background:linear-gradient(90deg,#b07b2c,var(--gold-b));transition:width .7s var(--ease)}
+.skill{margin-top:20px;border:1px solid var(--line);border-radius:5px;padding:13px 14px;
+  background:linear-gradient(180deg,rgba(230,189,117,.07),rgba(255,255,255,.01))}
+.sk-label{display:block;font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.skill b{display:block;font-family:var(--serif);font-size:15.5px;color:#ffeecb;font-weight:600}
+.skill p{margin-top:5px;font-size:13px;color:#c9b9a4;line-height:1.6}
+.hs-price{margin-top:14px;font-size:12px;color:var(--muted-2)}
+.hs-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;
+  padding-top:14px;border-top:1px solid rgba(220,176,104,.14)}
+.hs-nav button{width:36px;height:32px;border:1px solid var(--line);border-radius:4px;color:var(--gold);
+  display:grid;place-items:center;font-size:15px;transition:.2s}
+.hs-nav button:hover{border-color:var(--gold);background:rgba(230,189,117,.1)}
+.hs-nav span{font-size:11.5px;letter-spacing:.14em;color:var(--muted-2)}
+@media (max-width:660px){
+  #heroSheet .ov-in{grid-template-columns:1fr;width:100%}
+  .hs-art{padding-top:44px}
+  .hs-art img{height:min(220px,30vh);height:min(220px,30svh)}
+  .hs-info{padding:18px 18px 18px}
+  .hs-info h2{font-size:24px}
+  .ov{padding:0;place-items:end center}
+  .ov-in{max-height:92vh;max-height:92svh;border-radius:14px 14px 0 0;width:100%}
+}
+
+/* lightbox */
+#lightbox .ov-in{background:none;border:0;box-shadow:none;overflow:visible;display:grid;gap:12px;justify-items:center}
+#lightbox img{max-width:min(1100px,94vw);max-height:80vh;max-height:80svh;border:1px solid var(--line-2);border-radius:4px;
+  box-shadow:0 40px 100px -30px #000;object-fit:contain;background:#0a0807}
+#lightbox figcaption{font-size:13px;color:#e8d8bd;text-align:center;max-width:46em}
+#lightbox .lb-nav{display:flex;align-items:center;gap:16px;color:var(--muted)}
+#lightbox .lb-nav button{width:40px;height:34px;border:1px solid var(--line-2);border-radius:4px;color:var(--gold-b)}
+#lightbox .lb-nav span{font-size:11.5px;letter-spacing:.16em}
+
+/* privacy */
+#privacy .ov-in{width:min(760px,100%);padding:clamp(22px,4vw,40px)}
+#privacy h2{font-family:var(--serif);font-size:24px;color:#ffefd2;margin-bottom:4px}
+#privacy .pv-meta{font-size:12px;color:var(--muted-2);margin-bottom:22px;line-height:1.7}
+#privacy h3{font-size:14.5px;color:var(--gold-b);margin:22px 0 6px;padding-left:10px;border-left:2px solid var(--gold-d)}
+#privacy p,#privacy li{font-size:13.5px;color:#cbbba6;line-height:1.72}
+#privacy ul{display:grid;gap:6px;margin-top:6px}
+#privacy li{padding-left:12px;position:relative}
+#privacy li::before{content:"·";position:absolute;left:2px;color:var(--gold-d)}
+#privacy .box{border:1px solid var(--line);border-radius:5px;padding:12px 14px;margin:14px 0;
+  background:rgba(230,189,117,.05)}
+#privacy .box p{color:#ddcbb0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Reako · 아시아 제왕전">
+      <img src="assets/reako_mark.webp" alt="Reako" width="30" height="30">
+      <span class="brand-txt">
+        <b>REAKO</b>
+        <i data-en="Asia Emperors">아시아 제왕전</i>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="주요 섹션">
+      <a href="#modes" data-en="Game Modes">게임 모드</a>
+      <a href="#heroes" data-en="Hero Codex">영웅 도감</a>
+      <a href="#shots" data-en="Screenshots">스크린샷</a>
+      <a href="#download" data-en="Download">다운로드</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" data-lang="ko" class="on">KO</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-gold btn-xs" href="#download" data-en="Download">다운로드</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="num">01</span> REAKO · TURN-BASED STRATEGY</p>
+      <h1 class="title"><span class="t-ko">아시아 제왕전</span><span class="t-en">ASIA EMPERORS</span></h1>
+      <p class="title-sub"><span class="t-ko">Asia Emperors</span><span class="t-en">아시아 제왕전</span></p>
+      <p class="lead" data-en="Three Kingdoms, Joseon and the Mongol Empire collide on a single map. Turn-based conquest across 22 strongholds — take the realm and crown yourself emperor of Asia.">
+        삼국지 · 조선 · 몽골 — 다섯 세력이 한 지도에서 맞붙습니다. 22개 거점을 두고 벌어지는 턴제 전략, 지금 천하를 차지하세요.
+      </p>
+      <div class="cta">
+        <a class="btn btn-gold" href="https://github.com/jjhjungjihoon/asia-emperors/releases/tag/v1.0.0-debug" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span data-en="Free download (Android APK)">무료 다운로드 (Android APK)</span>
+        </a>
+        <a class="btn btn-ghost" href="#modes">
+          <span data-en="Explore the game">게임 살펴보기</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <ul class="hero-meta">
+        <li><b>35</b><span data-en="Heroes">영웅</span></li>
+        <li><b>5</b><span data-en="Factions">세력</span></li>
+        <li><b>22</b><span data-en="Strongholds">거점</span></li>
+        <li><b>4</b><span data-en="Game modes">게임 모드</span></li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <div class="icon-glow" aria-hidden="true"></div>
+      <div class="icon-frame">
+        <img src="assets/app_icon.webp" alt="아시아 제왕전 앱 아이콘 — 관우·여포·조운" width="512" height="512">
+      </div>
+      <div class="seal" aria-hidden="true">霸</div>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#modes" aria-label="아래로"><i></i></a>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- ================= MODES ================= -->
+<section class="sec" id="modes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">02</span> <span data-en="Game modes">게임 모드</span></p>
+      <h2 data-en="Four Ways to War">네 가지 전장</h2>
+      <p data-en="From a single decisive battle to a 30-turn coalition war — as deep as you want to go.">한 판의 승부부터 30턴 연합전까지, 원하는 만큼 깊게.</p>
+    </div>
+    <div class="modes-grid">
+      <article class="mode rv">
+        <span class="mode-num" aria-hidden="true">壹</span>
+        <div class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="m15 4 5 5"/><path d="m4 15 5 5"/><path d="M3 21l3-1-2-2z"/></svg></div>
+        <h3 data-en="Single: Unify the Realm">싱글 · 천하통일</h3>
+        <p class="mode-tag" data-en="1P vs AI · 15 / 30 / endless turns">1P vs AI · 15 / 30 / 무제한 턴</p>
+        <ul>
+          <li data-en="Start with a 15-turn sprint, a 30-turn campaign, or total conquest with no limit.">15턴 단기전, 30턴 중기전, 멸망전 중에 골라 시작</li>
+          <li data-en="Four AI levels: Easy, Normal, Hard, Extreme.">쉬움 · 보통 · 어려움 · 극한, 4단계 AI</li>
+          <li data-en="Clear a game and earn gold by difficulty and rule set.">클리어하면 난이도와 규칙에 따라 금화 보상</li>
+        </ul>
+      </article>
+      <article class="mode rv">
+        <span class="mode-num" aria-hidden="true">貳</span>
+        <div class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 19 5-5"/><path d="m14 10 5-5"/><path d="M3 21l3-3-1-1z"/><path d="m16 3 5 5-3 3-5-5z"/><path d="m9 15-3-3 3-3 3 3z"/></svg></div>
+        <h3 data-en="Duel Arena">일기토 아레나</h3>
+        <p class="mode-tag" data-en="1v1 · best of 3, 3 to 5 clashes">1v1 · 3~5합 3선승</p>
+        <ul>
+          <li data-en="SD heroes swing real weapon arms and clash blade on blade.">SD 영웅의 무기 팔이 맞부딪히는 결투 연출</li>
+          <li data-en="A five-win tournament and free 1:1 duels.">5연승 토너먼트와 1:1 자유 대전</li>
+          <li data-en="Trial generals let you duel before you own anyone.">체험 장수로도 바로 붙어 볼 수 있음</li>
+        </ul>
+      </article>
+      <article class="mode rv">
+        <span class="mode-num" aria-hidden="true">參</span>
+        <div class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 21V4"/><path d="M7 5h11l-2.5 4L18 13H7"/><path d="M4 21h7"/></svg></div>
+        <h3 data-en="30-Turn Coalition War">30턴 팀플레이 연합전</h3>
+        <p class="mode-tag" data-en="2v2 · 3v2 · room-code multiplayer">2:2 · 3:2 · 방 코드 멀티</p>
+        <ul>
+          <li data-en="Ally with AI factions — and bring up to three of your own heroes into the fight.">AI 동맹과 손잡는 연합 대전, 내 영웅 최대 3명 출진</li>
+          <li data-en="Peace shields for turns 1–3; enemy strength reads as ??? until a scout looks.">1~3턴 평화 실드, 적 병력은 ??? — 1명 정찰로 확인</li>
+          <li data-en="Share a six-digit room code and friends join the same board.">6자리 방 코드로 친구와 같은 판에 입장</li>
+        </ul>
+      </article>
+      <article class="mode rv">
+        <span class="mode-num" aria-hidden="true">肆</span>
+        <div class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M6 6v12h12V6"/><path d="M9 10h6"/><path d="M9 14h6"/></svg></div>
+        <h3 data-en="One Turn, One Decision">1턴 진군 · 보급 전략</h3>
+        <p class="mode-tag" data-en="core loop · economy · counters">핵심 루프 · 경제 · 상성</p>
+        <ul>
+          <li data-en="Take a stronghold and collect tax every three turns to fund your army.">거점을 점령하고 3턴마다 세금을 거둬 병력을 키움</li>
+          <li data-en="Counters: infantry beats cavalry, cavalry beats guns and bows, guns and bows beat infantry, navy rules the water.">병종 상성 — 보병 &gt; 기병 &gt; 화포·궁 &gt; 보병, 수군은 수상 우세</li>
+          <li data-en="Raise walls to Lv.3, cut a retreat, and decide what to do with prisoners.">성벽 Lv.1~3 증축, 퇴각·포로 회유까지</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="rule" aria-hidden="true"></div>
+
+<!-- ================= HEROES ================= -->
+<section class="sec" id="heroes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">03</span> <span data-en="Hero codex">영웅 도감</span></p>
+      <h2 data-en="Five Factions, Thirty-Five Heroes">다섯 세력, 서른다섯 영웅</h2>
+      <p data-en="Tap a faction to open its codex, then tap a card for stats and a signature skill.">탭을 눌러 세력별 도감을 열어 보세요. 카드를 누르면 능력치와 고유 스킬이 나옵니다.</p>
+    </div>
+    <div class="factions" id="factions" role="tablist" aria-label="세력 선택"></div>
+    <p class="fblurb" id="fblurb"></p>
+    <div class="hgrid" id="hgrid"></div>
+    <p class="hcount" id="hcount"></p>
+  </div>
+</section>
+
+<div class="rule" aria-hidden="true"></div>
+
+<!-- ================= SHOTS ================= -->
+<section class="sec" id="shots">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">04</span> <span data-en="Screenshots">스크린샷</span></p>
+      <h2 data-en="Real Gameplay">실제 플레이 화면</h2>
+      <p data-en="The 22-city map of East Asia, wall-to-wall siege battles, duels, and 30-turn team play.">22개 거점의 동아시아 지도, 성벽 공방전, 일기토, 30턴 팀플레이.</p>
+    </div>
+    <div class="shots" id="shots-grid">
+      <div class="srow srow-tall">
+        <figure class="shot rv" data-i="0">
+          <div class="shot-frame">
+            <img src="assets/shots/map.jpg" alt="동아시아 22개 거점 지도 화면" loading="lazy" width="780" height="1688">
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </div>
+          <figcaption>
+            <b data-en="22 Strongholds of East Asia">22개 거점, 동아시아 지도</b>
+            <span data-en="Pinch-zoom, drag and full screen on one illustrated map.">핀치 줌 · 드래그 · 전체화면 지원</span>
+          </figcaption>
+        </figure>
+        <figure class="shot rv" data-i="3">
+          <div class="shot-frame">
+            <img src="assets/shots/team.jpg" alt="30턴 팀플레이 화면" loading="lazy" width="780" height="1688">
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </div>
+          <figcaption>
+            <b data-en="30-Turn Team Play">30턴 팀플레이</b>
+            <span data-en="Bring up to three of your own heroes into a coalition.">내 영웅 최대 3명을 데려가는 연합전</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="srow srow-wide">
+        <figure class="shot rv" data-i="1">
+          <div class="shot-frame">
+            <img src="assets/shots/battle.jpg" alt="성벽 공방전 화면" loading="lazy" width="1400" height="647">
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </div>
+          <figcaption>
+            <b data-en="Turn-Based Siege">턴제 성벽 공방전</b>
+            <span data-en="Walls Lv.1 to Lv.3, one turn at a time.">성벽 Lv.1~3, 한 턴씩 밀고 밀리는 공방</span>
+          </figcaption>
+        </figure>
+        <figure class="shot rv" data-i="2">
+          <div class="shot-frame">
+            <img src="assets/shots/duel.jpg" alt="일기토 화면" loading="lazy" width="1400" height="647">
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </div>
+          <figcaption>
+            <b data-en="Best-of-Three Duels">3~5합 3선승 일기토</b>
+            <span data-en="Read the stance and answer with attack, guard or feint.">강공 · 반격 · 기습, 자세를 읽는 심리전</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section class="sec" id="download">
+  <div class="wrap">
+    <div class="dl rv">
+      <div class="dl-in">
+        <div class="dl-copy">
+          <p class="eyebrow"><span class="num">05</span> <span data-en="Download">다운로드</span></p>
+          <h2 data-en="Take the Realm, Tonight">지금, 천하를 차지하세요</h2>
+          <p data-en="Asia Emperors is free to download and play. It currently ships as an Android test build (APK).">아시아 제왕전은 무료로 내려받아 바로 플레이할 수 있습니다. 지금은 Android 테스트 빌드(APK)로 배포 중입니다.</p>
+          <div class="dl-cta">
+            <a class="btn btn-gold" href="https://github.com/jjhjungjihoon/asia-emperors/releases/tag/v1.0.0-debug" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span data-en="Free download (Android APK)">무료 다운로드 (Android APK)</span>
+            </a>
+          </div>
+          <div class="dl-meta">
+            <span class="chip"><span class="k">VER</span> v1.0.0</span>
+            <span class="chip"><span class="k">OS</span> Android</span>
+            <span class="chip"><span class="k">TYPE</span> APK · <span data-en="debug build">디버그 빌드</span></span>
+            <span class="chip"><span class="k">PRICE</span> <span data-en="Free">무료</span></span>
+          </div>
+          <p class="note" data-en="An APK is installed directly, so your device may ask you to allow installs from unknown sources. The Google Play release is in preparation.">APK는 직접 설치하는 파일이라 기기에서 '출처를 알 수 없는 앱' 설치 허용을 물어볼 수 있습니다. Google Play 정식 출시도 준비하고 있습니다.</p>
+        </div>
+        <div class="dl-art">
+          <div class="banner">
+            <img src="assets/feature_graphic.jpg" alt="아시아 제왕전 스토어 배너 — 관우·여포·조운" width="1024" height="500">
+          </div>
+          <div class="icon-row">
+            <img src="assets/app_icon.webp" alt="" width="54" height="54" aria-hidden="true">
+            <div>
+              <b data-en="Asia Emperors">아시아 제왕전</b>
+              <span>Reako · com.reako.cheonha</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="f-in">
+      <div class="f-brand">
+        <span class="plate">
+          <img src="assets/reako_logo.webp" alt="Reako 스튜디오 로고" width="104" height="125">
+        </span>
+        <p data-en="Reako is the studio behind Asia Emperors — a turn-based East Asian strategy game of five factions and thirty-five heroes.">Reako는 다섯 세력과 서른다섯 영웅의 동아시아 턴제 전략 게임, 아시아 제왕전을 만드는 스튜디오입니다.</p>
+      </div>
+      <div class="f-col">
+        <h4 data-en="Support">고객 지원</h4>
+        <ul>
+          <li class="mailrow">
+            <span class="mail">lubme486@naver.com</span>
+            <span class="hint" data-en="Tap and hold to copy">길게 눌러 복사</span>
+          </li>
+          <li data-en="Bugs, suggestions and account deletion requests are welcome.">버그 제보 · 건의 · 계정 삭제 요청 모두 받습니다.</li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4 data-en="Legal">정책</h4>
+        <ul>
+          <li><button type="button" id="openPrivacy" data-en="Privacy Policy">개인정보처리방침</button></li>
+          <li><a href="privacy.html" data-en="Full privacy policy page">방침 전체 페이지</a></li>
+          <li data-en="App ID com.reako.cheonha">앱 ID com.reako.cheonha</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Reako. All rights reserved.</span>
+      <span data-en="Asia Emperors — a turn-based strategy game of five factions.">아시아 제왕전 — 다섯 세력의 턴제 전략 게임</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= HERO SHEET ================= -->
+<div class="ov" id="heroSheet" role="dialog" aria-modal="true" aria-labelledby="hsName" hidden>
+  <div class="ov-bg" data-close></div>
+  <div class="ov-in">
+    <button class="ov-x" data-close aria-label="닫기" data-en-aria="Close">✕</button>
+    <div class="hs-art"><img id="hsImg" alt=""></div>
+    <div class="hs-info">
+      <div class="hs-top"><span class="hs-flag" id="hsFlag"></span><span class="hs-grade" id="hsGrade"></span></div>
+      <h2 id="hsName"></h2>
+      <p class="hs-role" id="hsRole"></p>
+      <div class="stats">
+        <div class="stat"><span data-en="ATK">무력</span><div class="bar"><i id="hsWar"></i></div><b id="hsWarN"></b></div>
+        <div class="stat"><span data-en="INT">지력</span><div class="bar"><i id="hsInt"></i></div><b id="hsIntN"></b></div>
+      </div>
+      <div class="skill">
+        <span class="sk-label" data-en="Signature skill">고유 스킬</span>
+        <b id="hsSkill"></b>
+        <p id="hsDesc"></p>
+      </div>
+      <p class="hs-price" id="hsPrice"></p>
+      <div class="hs-nav">
+        <button type="button" id="hsPrev" aria-label="이전 영웅">‹</button>
+        <span id="hsIdx"></span>
+        <button type="button" id="hsNext" aria-label="다음 영웅">›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="ov" id="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기" hidden>
+  <div class="ov-bg" data-close></div>
+  <div class="ov-in">
+    <figure style="margin:0;display:grid;gap:12px;justify-items:center">
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <div class="lb-nav">
+      <button type="button" id="lbPrev" aria-label="이전">‹</button>
+      <span id="lbIdx"></span>
+      <button type="button" id="lbNext" aria-label="다음">›</button>
+    </div>
+  </div>
+  <button class="ov-x" data-close aria-label="닫기" data-en-aria="Close" style="top:14px;right:14px">✕</button>
+</div>
+
+<!-- ================= PRIVACY ================= -->
+<div class="ov" id="privacy" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+  <div class="ov-bg" data-close></div>
+  <div class="ov-in">
+    <button class="ov-x" data-close aria-label="닫기" data-en-aria="Close">✕</button>
+    <div id="pvKo">
+      <h2 id="pvTitle">개인정보처리방침</h2>
+      <p class="pv-meta">시행일 2026년 12월 11일 · 최종 개정 2026년 12월 11일<br>앱 ID <b>com.reako.cheonha</b> · 개발자 <b>Reako</b></p>
+      <div class="box"><p><b>아시아 제왕전</b>은 실제 광고·분석 SDK를 쓰지 않고, 위치·연락처·사진에 접근하지 않습니다. 로그인하지 않으면 모든 진행이 기기 안에만 저장되며 서버로 보내지 않습니다.</p></div>
+      <h3>1. 수집하는 정보</h3>
+      <ul>
+        <li><b>로그인 없이 플레이(기본)</b> — 게임 진행과 설정은 기기 저장소에만 남고 서버로 전송되지 않습니다. 앱을 지우면 함께 사라집니다.</li>
+        <li><b>계정으로 로그인했을 때(선택)</b> — 아이디, 비밀번호(복원 불가능한 해시), 닉네임, 게임 진행 데이터, 작성한 채팅, 팀플레이 방 정보, 접속 시각.</li>
+        <li><b>수집하지 않는 정보</b> — 위치, 연락처, 사진·파일, 마이크·카메라, 광고 식별자, 주소록, 통화 기록.</li>
+      </ul>
+      <h3>2. 이용 목적</h3>
+      <ul>
+        <li>로그인 유지와 기기 변경 시 진행 이어가기</li>
+        <li>전체·세력 채팅과 팀플레이 방 운영</li>
+        <li>쿠폰 1회 사용 확인, 오류 대응과 남용 방지</li>
+      </ul>
+      <h3>3. 보관 기간과 위치</h3>
+      <ul>
+        <li>계정 데이터: 탈퇴 요청 시까지 · 로그인 세션: 마지막 사용 후 90일</li>
+        <li>채팅: 최근 4,000개 · 팀플레이 방: 마지막 변경 후 6시간</li>
+        <li>기기 저장 데이터: 앱 삭제 또는 데이터 초기화 시 삭제</li>
+      </ul>
+      <h3>4. 제3자 제공 · 처리 위탁</h3>
+      <ul>
+        <li>개인정보를 판매하거나 제공하지 않습니다. 서비스 운영을 위한 클라우드 호스팅(Supabase 등)에 저장·전송만 위탁할 수 있습니다.</li>
+        <li>법령에 따라 수사기관이 적법하게 요청하는 경우에만 예외로 제공합니다.</li>
+      </ul>
+      <h3>5. 이용자의 권리</h3>
+      <ul>
+        <li>계정 정보와 게임 진행의 열람·정정·삭제를 요청할 수 있습니다.</li>
+        <li>계정 삭제 요청은 <b>lubme486@naver.com</b>으로 보내 주시면 확인 후 처리합니다.</li>
+      </ul>
+      <h3>6. 아동의 개인정보</h3>
+      <p>만 14세 미만 아동을 주 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+      <h3>7. 안전성 확보 조치</h3>
+      <p>비밀번호는 복원 불가능한 단방향 해시(bcrypt)로만 저장하고, 로그인은 추측하기 어려운 세션 토큰을 쓰며, 데이터베이스는 외부에서 직접 접근할 수 없도록 잠급니다.</p>
+      <h3>8. 문의</h3>
+      <p>개인정보 보호 책임자 · 개발자 <b>Reako</b> — lubme486@naver.com</p>
+    </div>
+    <div id="pvEn" hidden>
+      <h2>Privacy Policy</h2>
+      <p class="pv-meta">Effective 11 December 2026 · Last updated 11 December 2026<br>App ID <b>com.reako.cheonha</b> · Developer <b>Reako</b></p>
+      <div class="box"><p><b>Asia Emperors</b> uses no real ad or analytics SDK and does not access your location, contacts or photos. Play without signing in and everything stays on your device.</p></div>
+      <h3>1. What we collect</h3>
+      <ul>
+        <li><b>Playing without signing in (default)</b> — progress and settings stay in your device storage and are never sent to a server. Deleting the app deletes them.</li>
+        <li><b>Signing in (optional)</b> — username, password (stored only as an irreversible hash), nickname, game progress, chat messages you write, team-room data and session timestamps.</li>
+        <li><b>We never collect</b> location, contacts, photos, files, microphone, camera, advertising identifiers or call logs.</li>
+      </ul>
+      <h3>2. Why we use it</h3>
+      <ul>
+        <li>To keep you signed in and carry progress across devices.</li>
+        <li>To run global and faction chat and 30-turn team rooms.</li>
+        <li>To verify one-time coupons, respond to errors and prevent abuse.</li>
+      </ul>
+      <h3>3. Retention</h3>
+      <ul>
+        <li>Account data until you ask us to delete it; sessions expire after 90 days of inactivity.</li>
+        <li>Chat keeps the latest 4,000 messages; team rooms are deleted 6 hours after their last change.</li>
+        <li>Device data is removed when the app or its data is deleted.</li>
+      </ul>
+      <h3>4. Sharing</h3>
+      <ul>
+        <li>We do not sell or share personal data. Cloud hosting (such as Supabase) may be used only to store and transmit it.</li>
+        <li>Disclosure otherwise only where the law requires it.</li>
+      </ul>
+      <h3>5. Your rights</h3>
+      <ul>
+        <li>You may request access to, correction of, or deletion of your data at any time.</li>
+        <li>Write to <b>lubme486@naver.com</b> for deletion requests.</li>
+      </ul>
+      <h3>6. Children</h3>
+      <p>The game is not directed to children under 14, and we do not knowingly collect their personal information.</p>
+      <h3>7. Security</h3>
+      <p>Passwords are stored only as bcrypt hashes, sign-in uses unguessable session tokens, and the database denies direct outside access.</p>
+      <h3>8. Contact</h3>
+      <p>Data protection contact · Developer <b>Reako</b> — lubme486@naver.com</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- data ---------------- */
+var FACTION = {
+  all:   {ko:'전체', en:'All',    c:'#e6bd75'},
+  wei:   {ko:'위',   en:'Wei',    c:'#4aa3d8', mark:'위'},
+  shu:   {ko:'촉',   en:'Shu',    c:'#54b070', mark:'촉'},
+  wu:    {ko:'오',   en:'Wu',     c:'#d05048', mark:'오'},
+  joseon:{ko:'조선', en:'Joseon', c:'#8f6cd8', mark:'조'},
+  mongol:{ko:'몽골', en:'Mongol', c:'#e0902f', mark:'몽'},
+  free:  {ko:'재야', en:'Free',   c:'#c0ae99', mark:'재'}
+};
+var BLURB = {
+  all:  {ko:'다섯 세력과 재야, 서른다섯 영웅이 시대를 넘어 한 지도에 모였습니다.',
+         en:'Five factions and the free lords — thirty-five heroes from across the ages, on one map.'},
+  wei:  {ko:'중원의 패권. 군령을 쥔 총지휘관과 철벽의 방벽.',
+         en:'Masters of the central plain — commanders who bend orders and walls that do not fall.'},
+  shu:  {ko:'의와 충의 군단. 일기토의 신과 팔진도의 책략.',
+         en:'An army of loyalty — the god of single combat and the strategist of eight formations.'},
+  wu:   {ko:'강동의 수군. 불과 물로 적을 삼킵니다.',
+         en:'The navy of Jiangdong — they drown their enemies in fire and water.'},
+  joseon:{ko:'거북선과 화포. 수성과 수군의 나라.',
+         en:'Turtle ships and cannon — a nation that wins on walls and on water.'},
+  mongol:{ko:'초원의 기병. 속도로 성벽을 넘습니다.',
+         en:'Cavalry of the steppe — they ride over walls.'},
+  free: {ko:'시대를 초월한 무소속 영웅. 캐시샵에서 영구 소장하고 내 영웅으로 출진시킵니다.',
+         en:'Heroes out of time. Own them permanently, then bring them into a game as your own.'}
+};
+
+/* tier: s / a / b ; f: faction ; w/i: war & int ; p: gold price */
+var HEROES = [
+ {id:'yisunsin', ko:'이순신', en:'Yi Sun-sin', f:'joseon', t:'s', role:{ko:'수군 총지휘',en:'Naval commander'}, w:94,i:96, p:180,
+  sk:{ko:'필사즉생 필생즉사',en:'He Who Seeks Death Shall Live'}, d:{ko:'열세일 때 공격·방어 +85%, 수상에서는 무적.',en:'+85% attack and defense when outnumbered; untouchable at sea.'}},
+ {id:'eulji', ko:'을지문덕', en:'Eulji Mundeok', f:'joseon', t:'a', role:{ko:'매복 전략가',en:'Ambush strategist'}, w:88,i:95, p:130,
+  sk:{ko:'살수대첩',en:'Salsu River Victory'}, d:{ko:'적 35%를 선제 공격으로 수장하고 방어 +40%.',en:'Decapitates 35% of the enemy vanguard before battle; defense +40%.'}},
+ {id:'choiyoung', ko:'최영', en:'Choe Yeong', f:'joseon', t:'a', role:{ko:'강직한 원수',en:'Steadfast marshal'}, w:91,i:85, p:120,
+  sk:{ko:'황금보기를 돌같이',en:'Gold as a Common Stone'}, d:{ko:'충성도가 떨어지지 않고 공격·방어 +45%.',en:'Loyalty never drops; attack and defense +45%.'}},
+ {id:'kwonyul', ko:'권율', en:'Gwon Yul', f:'joseon', t:'b', role:{ko:'수성의 명장',en:'Siege defender'}, w:84,i:88, p:75,
+  sk:{ko:'행주대첩',en:'Haengju Stand'}, d:{ko:'방어력 +45%, 성벽 위에서 가장 강합니다.',en:'Defense +45%; strongest on the walls.'}},
+ {id:'kwakjaewoo', ko:'곽재우', en:'Gwak Jae-u', f:'joseon', t:'b', role:{ko:'붉은 기병',en:'Red cavalry'}, w:82,i:80, p:65,
+  sk:{ko:'홍의 기병',en:'Red Robes'}, d:{ko:'기습 전투력 +45%.',en:'Ambush attack +45%.'}},
+ {id:'kimsimin', ko:'김시민', en:'Kim Si-min', f:'joseon', t:'b', role:{ko:'성의 수호자',en:'Fortress guardian'}, w:83,i:76, p:60,
+  sk:{ko:'진주성 수성',en:'Jinju Stand'}, d:{ko:'공격·방어 +45%와 함께 적을 동요시킵니다.',en:'Attack and defense +45%; shakes enemy morale.'}},
+ {id:'genghis', ko:'칭기즈칸', en:'Genghis Khan', f:'mongol', t:'s', role:{ko:'대칸',en:'Great Khan'}, w:97,i:92, p:185,
+  sk:{ko:'대칸의 정복',en:'Conquest of the Khan'}, d:{ko:'기병 공격 +45%, 점령할 때마다 군령 +1.',en:'Cavalry attack +45%; +1 command each capture.'}},
+ {id:'subutai', ko:'수부타이', en:'Subutai', f:'mongol', t:'a', role:{ko:'기동 섬멸',en:'Mobile destroyer'}, w:93,i:94, p:130,
+  sk:{ko:'기동 섬멸',en:'War of Movement'}, d:{ko:'초원·평원에서 공격 +45%, 적을 동요시킵니다.',en:'+45% attack on grassland and plains; enemy shaken.'}},
+ {id:'kublai', ko:'쿠빌라이 칸', en:'Kublai Khan', f:'mongol', t:'a', role:{ko:'공성의 칸',en:'Siege khan'}, w:82,i:95, p:120,
+  sk:{ko:'원제국 공성진',en:'Yuan Siege Line'}, d:{ko:'성벽 타격 +45%, 점령지 세수·식량 보너스.',en:'Wall damage +45%; captured cities pay more tax and food.'}},
+ {id:'jebe', ko:'제베', en:'Jebe', f:'mongol', t:'b', role:{ko:'신궁',en:'Master archer'}, w:86,i:76, p:60,
+  sk:{ko:'화살의 명수',en:'The Arrow'}, d:{ko:'기습 전투력 +45%.',en:'Ambush attack +45%.'}},
+ {id:'muqali', ko:'무칼리', en:'Muqali', f:'mongol', t:'b', role:{ko:'좌익군',en:'Left wing'}, w:85,i:72, p:70,
+  sk:{ko:'좌익군 돌격',en:'Left-Wing Charge'}, d:{ko:'공격력 +45%와 군령 운용 이점.',en:'Attack +45%; better command use.'}},
+ {id:'jelme', ko:'젤메', en:'Jelme', f:'mongol', t:'b', role:{ko:'충성의 호위',en:'Loyal guard'}, w:80,i:68, p:50,
+  sk:{ko:'충성의 호위',en:'Loyal Escort'}, d:{ko:'공격·방어 +45%, 적을 동요시킵니다.',en:'Attack and defense +45%; enemy shaken.'}},
+ {id:'guanyu', ko:'관우', en:'Guan Yu', f:'shu', t:'a', role:{ko:'일기토의 신',en:'Duel god'}, w:97,i:78, p:140,
+  sk:{ko:'청룡언월도',en:'Green Dragon Blade'}, d:{ko:'일기토에서 사실상 필승, 공격력 +45%.',en:'Practically unbeatable in duels; attack +45%.'}},
+ {id:'zhuge', ko:'제갈량', en:'Zhuge Liang', f:'shu', t:'s', role:{ko:'군사',en:'Strategist'}, w:65,i:100, p:175,
+  sk:{ko:'팔진도 화공',en:'Eight-Trigram Fire'}, d:{ko:'적 28%를 선제 화공으로 태우고 전투력 +25%.',en:'Burns 28% of the enemy before battle; power +25%.'}},
+ {id:'zhaoyun', ko:'조운', en:'Zhao Yun', f:'shu', t:'a', role:{ko:'돌격대장',en:'Charger'}, w:96,i:82, p:135,
+  sk:{ko:'장판파 돌격',en:'Changban Charge'}, d:{ko:'공격·방어 +45%, 적을 동요시킵니다.',en:'Attack and defense +45%; enemy shaken.'}},
+ {id:'zhangfei', ko:'장비', en:'Zhang Fei', f:'shu', t:'b', role:{ko:'호통 장수',en:'Roaring warrior'}, w:89,i:60, p:75,
+  sk:{ko:'장판교 호통',en:'Changban Roar'}, d:{ko:'공격·방어 +45%, 적을 동요시킵니다.',en:'Attack and defense +45%; enemy shaken.'}},
+ {id:'huangzhong', ko:'황충', en:'Huang Zhong', f:'shu', t:'b', role:{ko:'백발 궁수',en:'Veteran archer'}, w:87,i:70, p:65,
+  sk:{ko:'백보천양',en:'Hundred-Step Shot'}, d:{ko:'기습 전투력 +45%.',en:'Ambush attack +45%.'}},
+ {id:'machao', ko:'마초', en:'Ma Chao', f:'shu', t:'b', role:{ko:'서량 철기',en:'Xiliang cavalry'}, w:88,i:55, p:70,
+  sk:{ko:'서량 철기',en:'Xiliang Iron Cavalry'}, d:{ko:'공격·방어 +45%, 적을 동요시킵니다.',en:'Attack and defense +45%; enemy shaken.'}},
+ {id:'caocao', ko:'조조', en:'Cao Cao', f:'wei', t:'s', role:{ko:'총지휘관',en:'Grand commander'}, w:84,i:96, p:180,
+  sk:{ko:'난세의 간웅',en:'Hero of Chaos'}, d:{ko:'공격 +45%와 한 판에 군령 4회 운용.',en:'Attack +45%; four command actions per game.'}},
+ {id:'dianwei', ko:'전위', en:'Dian Wei', f:'wei', t:'a', role:{ko:'호위무사',en:'Bodyguard'}, w:95,i:48, p:125,
+  sk:{ko:'고대악래',en:'Ancient Evil Comes'}, d:{ko:'공격·방어 +45%, 적을 동요시킵니다.',en:'Attack and defense +45%; enemy shaken.'}},
+ {id:'simayi', ko:'사마의', en:'Sima Yi', f:'wei', t:'a', role:{ko:'철벽 모사',en:'Iron strategist'}, w:72,i:98, p:125,
+  sk:{ko:'철벽 공성계',en:'Iron Wall Siege'}, d:{ko:'방어력 +45%, 적 화공을 막아냅니다.',en:'Defense +45%; resists fire attacks.'}},
+ {id:'xiahoudun', ko:'하후돈', en:'Xiahou Dun', f:'wei', t:'b', role:{ko:'선봉장',en:'Vanguard'}, w:88,i:66, p:70,
+  sk:{ko:'발본색원',en:'Root Out the Source'}, d:{ko:'공격력 +45%, 적을 동요시킵니다.',en:'Attack +45%; enemy shaken.'}},
+ {id:'zhangliao', ko:'장료', en:'Zhang Liao', f:'wei', t:'b', role:{ko:'기습 명장',en:'Raider'}, w:86,i:78, p:70,
+  sk:{ko:'소요진 결전',en:'Xiaoyao Ford'}, d:{ko:'기습 전투력 +45%.',en:'Ambush attack +45%.'}},
+ {id:'xuchu', ko:'허저', en:'Xu Chu', f:'wei', t:'b', role:{ko:'철벽 수비',en:'Shield wall'}, w:87,i:52, p:60,
+  sk:{ko:'호치의 맹세',en:'Tiger Fool\u2019s Oath'}, d:{ko:'방어력 +45%, 적 화공을 막아냅니다.',en:'Defense +45%; resists fire attacks.'}},
+ {id:'zhouyu', ko:'주유', en:'Zhou Yu', f:'wu', t:'a', role:{ko:'화공 대도독',en:'Fire admiral'}, w:78,i:97, p:125,
+  sk:{ko:'적벽 화공',en:'Red Cliffs Fire'}, d:{ko:'수상전에서 적 34%를 화공으로 태웁니다.',en:'Burns 34% of the enemy in naval battle.'}},
+ {id:'ganning', ko:'감녕', en:'Gan Ning', f:'wu', t:'a', role:{ko:'야습 대장',en:'Night raider'}, w:94,i:76, p:115,
+  sk:{ko:'백기 야습',en:'Night Raid'}, d:{ko:'기습 전투력 +45%.',en:'Ambush attack +45%.'}},
+ {id:'sunquan', ko:'손권', en:'Sun Quan', f:'wu', t:'s', role:{ko:'강동의 패자',en:'Lord of Jiangdong'}, w:82,i:92, p:180,
+  sk:{ko:'강동의 패자',en:'Hegemon of Jiangdong'}, d:{ko:'공격·방어 +45%, 적을 동요시킵니다.',en:'Attack and defense +45%; enemy shaken.'}},
+ {id:'taishici', ko:'태사자', en:'Taishi Ci', f:'wu', t:'b', role:{ko:'결투가',en:'Duelist'}, w:84,i:74, p:60,
+  sk:{ko:'신정의 결투',en:'Divine Justice'}, d:{ko:'기습 전투력 +45%.',en:'Ambush attack +45%.'}},
+ {id:'lumeng', ko:'여몽', en:'L\u00fc Meng', f:'wu', t:'b', role:{ko:'오하아몽',en:'Late bloomer'}, w:82,i:86, p:65,
+  sk:{ko:'오하아몽',en:'The Fool of Wu'}, d:{ko:'적 28%를 선제 화공, 전투력 +25%.',en:'Preemptive fire on 28%; power +25%.'}},
+ {id:'luxun', ko:'육손', en:'Lu Xun', f:'wu', t:'b', role:{ko:'이릉의 화염',en:'Flame of Yiling'}, w:76,i:90, p:65,
+  sk:{ko:'이릉 화공',en:'Yiling Fire'}, d:{ko:'적 28%를 선제 화공, 전투력 +25%.',en:'Preemptive fire on 28%; power +25%.'}},
+ {id:'xiangyu', ko:'항우', en:'Xiang Yu', f:'free', t:'s', role:{ko:'초패왕',en:'Overlord of Chu'}, w:106,i:76, p:200,
+  sk:{ko:'역발산기개세',en:'Heaves Mountains, Covers the World'}, d:{ko:'공격력 +65%, 일기토 최강.',en:'Attack +65%; the strongest duelist alive.'}},
+ {id:'lubu', ko:'여포', en:'L\u00fc Bu', f:'free', t:'s', role:{ko:'천하무쌍',en:'Peerless'}, w:105,i:51, p:190,
+  sk:{ko:'천하무쌍',en:'Unrivaled Under Heaven'}, d:{ko:'전투력 +45%, 적을 동요시킵니다.',en:'Power +45%; enemy shaken.'}},
+ {id:'gwanggaeto', ko:'광개토대왕', en:'Gwanggaeto', f:'free', t:'s', role:{ko:'영락태왕',en:'Great King'}, w:101,i:98, p:180,
+  sk:{ko:'영락태왕',en:'Yeongnak the Great'}, d:{ko:'공격 +45%, 점령지 세수·식량 +10.',en:'Attack +45%; captured cities yield +10 tax and food.'}},
+ {id:'hanshin', ko:'한신', en:'Han Xin', f:'free', t:'a', role:{ko:'배수진의 명장',en:'Last-stand master'}, w:92,i:105, p:110,
+  sk:{ko:'배수진',en:'Backs to the River'}, d:{ko:'열세일 때 공격 +75%로 역전합니다.',en:'+75% attack when behind — built for comebacks.'}},
+ {id:'batu', ko:'바투', en:'Batu', f:'free', t:'a', role:{ko:'킵차크 철기',en:'Kipchak rider'}, w:101,i:92, p:115,
+  sk:{ko:'킵차크 철기 돌격',en:'Kipchak Charge'}, d:{ko:'기병이 폭발적으로 돌격해 적 사기를 꺾습니다.',en:'Explosive cavalry charge; enemy morale collapses.'}}
+];
+var TIER = {s:{ko:'희귀급',en:'Rare'}, a:{ko:'영웅급',en:'Hero'}, b:{ko:'부관급',en:'Officer'}};
+var SHOTS = [
+  {src:'assets/shots/map.jpg', ko:'22개 거점, 동아시아 지도', en:'22 Strongholds of East Asia'},
+  {src:'assets/shots/battle.jpg', ko:'턴제 성벽 공방전', en:'Turn-Based Siege'},
+  {src:'assets/shots/duel.jpg', ko:'3~5합 3선승 일기토', en:'Best-of-Three Duels'},
+  {src:'assets/shots/team.jpg', ko:'30턴 팀플레이', en:'30-Turn Team Play'}
+];
+
+/* ---------------- state ---------------- */
+var html = document.documentElement;
+var lang = 'ko';
+try { var saved = localStorage.getItem('ae_lang'); if(saved === 'en' || saved === 'ko') lang = saved; } catch(e){}
+var filter = 'all';
+var openList = [];   /* heroes currently listed in the sheet navigation */
+var sheetIdx = 0;
+
+/* ---------------- i18n ---------------- */
+function applyLang(l){
+  lang = l;
+  html.setAttribute('lang', l);
+  html.setAttribute('data-lang', l);
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    if(!el.hasAttribute('data-ko')) el.setAttribute('data-ko', el.textContent);
+    el.textContent = (l === 'en') ? el.getAttribute('data-en') : el.getAttribute('data-ko');
+  });
+  document.querySelectorAll('[data-en-aria]').forEach(function(el){
+    if(!el.hasAttribute('data-ko-aria')) el.setAttribute('data-ko-aria', el.getAttribute('aria-label') || '');
+    el.setAttribute('aria-label', (l === 'en') ? el.getAttribute('data-en-aria') : el.getAttribute('data-ko-aria'));
+  });
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-lang') === l);
+  });
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){
+    el.setAttribute('placeholder', l==='en' ? el.getAttribute('data-en-ph') : (el.getAttribute('data-ko-ph')||''));
+  });
+  var pvKo = document.getElementById('pvKo'), pvEn = document.getElementById('pvEn');
+  pvKo.hidden = (l === 'en'); pvEn.hidden = (l !== 'en');
+  try { localStorage.setItem('ae_lang', l); } catch(e){}
+  renderHeroes();
+  renderBlurb();
+  buildTicker();
+  if(!heroSheet.hidden) showHero(sheetIdx, true);
+  if(!lightbox.hidden) showShot(lbIdx, true);
+}
+
+/* ---------------- ticker ---------------- */
+function buildTicker(){
+  var host = document.getElementById('ticker');
+  var words = [
+    {ko:'위',en:'WEI'},{ko:'촉',en:'SHU'},{ko:'오',en:'WU'},
+    {ko:'조선',en:'JOSEON'},{ko:'몽골',en:'MONGOL'},{ko:'재야',en:'FREE LORDS'}
+  ];
+  var one = words.map(function(w){
+    return '<span>' + (lang==='en'?w.en:w.ko) + ' <i>◆</i></span>';
+  }).join('');
+  host.innerHTML = one + one;   /* two identical halves so -50% loops seamlessly */
+}
+
+/* ---------------- heroes grid ---------------- */
+function heroList(){
+  return HEROES.filter(function(h){ return filter === 'all' || h.f === filter; });
+}
+function renderHeroes(){
+  var tabs = document.getElementById('factions');
+  var order = ['all','wei','shu','wu','joseon','mongol','free'];
+  tabs.innerHTML = order.map(function(k){
+    var f = FACTION[k];
+    var n = (k==='all') ? HEROES.length : HEROES.filter(function(h){return h.f===k;}).length;
+    return '<button type="button" role="tab" class="fbtn' + (filter===k?' on':'') + '" data-f="' + k + '"' +
+      ' aria-selected="' + (filter===k) + '" style="--fc:' + f.c + '">' +
+      '<i class="dot"></i>' + (lang==='en'?f.en:f.ko) + '<b class="cnt">' + n + '</b></button>';
+  }).join('');
+
+  var grid = document.getElementById('hgrid');
+  var list = heroList();
+  grid.innerHTML = list.map(function(h, ix){
+    var f = FACTION[h.f];
+    return '<button type="button" class="hcard" data-id="' + h.id + '" style="--fc:' + f.c + ';animation-delay:' + Math.min(ix*22,260) + 'ms"' +
+      ' aria-label="' + esc(lang==='en'?h.en:h.ko) + '">' +
+      '<span class="hart"><i class="hwm" aria-hidden="true">' + f.mark + '</i>' +
+      '<img src="assets/heroes/' + h.id + '.webp" alt="" loading="lazy" width="214" height="260">' +
+      '<span class="hgrade ' + h.t + '">' + h.t.toUpperCase() + '</span>' +
+      '<span class="hflag">' + f.mark + '</span></span>' +
+      '<span class="hbody"><b>' + esc(lang==='en'?h.en:h.ko) + '</b><i>' + esc(lang==='en'?h.role.en:h.role.ko) + '</i></span>' +
+      '</button>';
+  }).join('');
+  document.getElementById('hcount').textContent =
+    (lang==='en' ? list.length + ' heroes shown' : list.length + '명 표시') +
+    ' · ' + (lang==='en' ? 'tap a card for details' : '카드를 누르면 상세 정보');
+  openList = list;
+  bindCards();
+}
+function renderBlurb(){
+  document.getElementById('fblurb').textContent = (lang==='en') ? BLURB[filter].en : BLURB[filter].ko;
+}
+function bindCards(){
+  document.querySelectorAll('.hcard').forEach(function(c){
+    c.addEventListener('click', function(){
+      var id = c.getAttribute('data-id');
+      var ix = openList.findIndex(function(h){ return h.id === id; });
+      openSheet(ix < 0 ? 0 : ix);
+    });
+  });
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------------- hero sheet ---------------- */
+var heroSheet = document.getElementById('heroSheet');
+function openSheet(ix){
+  sheetIdx = ix;
+  showHero(ix);
+  openOverlay(heroSheet);
+}
+function showHero(ix, keep){
+  var h = openList[ix]; if(!h) return;
+  var f = FACTION[h.f];
+  heroSheet.style.setProperty('--fc', f.c);
+  var img = document.getElementById('hsImg');
+  img.src = 'assets/heroes/' + h.id + '.webp';
+  img.alt = (lang==='en'?h.en:h.ko);
+  var flag = document.getElementById('hsFlag');
+  flag.textContent = (lang==='en' ? f.en.toUpperCase() : f.ko + ' 세력');
+  flag.style.background = f.c;
+  document.getElementById('hsGrade').textContent = h.t.toUpperCase() + ' · ' + (lang==='en'?TIER[h.t].en:TIER[h.t].ko);
+  document.getElementById('hsName').textContent = (lang==='en'?h.en:h.ko);
+  document.getElementById('hsRole').textContent = (lang==='en'?h.role.en:h.role.ko);
+  var war = document.getElementById('hsWar'), intel = document.getElementById('hsInt');
+  war.style.width = '0%'; intel.style.width = '0%';
+  setTimeout(function(){
+    war.style.width = Math.min(100, Math.round(h.w/115*100)) + '%';
+    intel.style.width = Math.min(100, Math.round(h.i/115*100)) + '%';
+  }, 40);
+  document.getElementById('hsWarN').textContent = h.w;
+  document.getElementById('hsIntN').textContent = h.i;
+  document.getElementById('hsSkill').textContent = (lang==='en'?h.sk.en:h.sk.ko);
+  document.getElementById('hsDesc').textContent = (lang==='en'?h.d.en:h.d.ko);
+  document.getElementById('hsPrice').textContent = (lang==='en')
+    ? 'In-game shop · ' + h.p + ' gold'
+    : '게임 내 상점 · 금화 ' + h.p;
+  document.getElementById('hsIdx').textContent = (ix+1) + ' / ' + openList.length;
+  if(!keep) heroSheet.querySelector('.ov-in').scrollTop = 0;
+}
+document.getElementById('hsPrev').addEventListener('click', function(){
+  sheetIdx = (sheetIdx - 1 + openList.length) % openList.length; showHero(sheetIdx);
+});
+document.getElementById('hsNext').addEventListener('click', function(){
+  sheetIdx = (sheetIdx + 1) % openList.length; showHero(sheetIdx);
+});
+
+/* ---------------- overlays ---------------- */
+function openOverlay(el){
+  el.hidden = false;
+  requestAnimationFrame(function(){ el.classList.add('open'); });
+  document.body.style.overflow = 'hidden';
+  var focusable = el.querySelector('button');
+  if(focusable) focusable.focus({preventScroll:true});
+}
+function closeOverlay(el){
+  el.classList.remove('open');
+  setTimeout(function(){ el.hidden = true; if(!document.querySelector('.ov.open')) document.body.style.overflow = ''; }, 260);
+}
+document.querySelectorAll('.ov').forEach(function(ov){
+  ov.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){ closeOverlay(ov); });
+  });
+});
+
+/* ---------------- lightbox ---------------- */
+var lightbox = document.getElementById('lightbox');
+var lbIdx = 0;
+function showShot(ix, keep){
+  lbIdx = ix;
+  var s = SHOTS[ix];
+  document.getElementById('lbImg').src = s.src;
+  document.getElementById('lbImg').alt = (lang==='en'?s.en:s.ko);
+  document.getElementById('lbCap').textContent = (lang==='en'?s.en:s.ko);
+  document.getElementById('lbIdx').textContent = (ix+1) + ' / ' + SHOTS.length;
+}
+document.querySelectorAll('.shot').forEach(function(fig){
+  fig.addEventListener('click', function(){
+    var i = parseInt(fig.getAttribute('data-i'), 10) || 0;
+    showShot(i); openOverlay(lightbox);
+  });
+});
+document.getElementById('lbPrev').addEventListener('click', function(){ showShot((lbIdx-1+SHOTS.length)%SHOTS.length); });
+document.getElementById('lbNext').addEventListener('click', function(){ showShot((lbIdx+1)%SHOTS.length); });
+
+/* ---------------- privacy ---------------- */
+document.getElementById('openPrivacy').addEventListener('click', function(){
+  openOverlay(document.getElementById('privacy'));
+});
+
+/* ---------------- keyboard ---------------- */
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    document.querySelectorAll('.ov.open').forEach(closeOverlay);
+    return;
+  }
+  if(!lightbox.hidden && lightbox.classList.contains('open')){
+    if(e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+    if(e.key === 'ArrowRight') document.getElementById('lbNext').click();
+  } else if(!heroSheet.hidden && heroSheet.classList.contains('open')){
+    if(e.key === 'ArrowLeft') document.getElementById('hsPrev').click();
+    if(e.key === 'ArrowRight') document.getElementById('hsNext').click();
+  }
+});
+
+/* ---------------- nav / progress / reveal ---------------- */
+var nav = document.getElementById('nav');
+var prog = document.getElementById('prog');
+var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+var ticking = false;
+function onScroll(){
+  var y = window.scrollY || document.documentElement.scrollTop;
+  nav.classList.toggle('solid', y > 24);
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  prog.style.width = (h > 0 ? Math.min(100, y/h*100) : 0) + '%';
+  var active = null;
+  secs.forEach(function(s, i){ if(s && s.offsetTop - 120 <= y) active = i; });
+  links.forEach(function(a, i){ a.classList.toggle('on', i === active); });
+  ticking = false;
+}
+window.addEventListener('scroll', function(){
+  if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+}, {passive:true});
+onScroll();
+
+var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold:.12, rootMargin:'0px 0px -8% 0px'}) : null;
+if(io){ document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); }); }
+else { document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); }); }
+
+/* ---------------- gold dust ---------------- */
+(function dust(){
+  var cv = document.getElementById('dust');
+  if(!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, parts = [];
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function size(){
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.floor(W*dpr); cv.height = Math.floor(H*dpr);
+    cv.style.width = W+'px'; cv.style.height = H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n = W < 620 ? 26 : (W < 1100 ? 44 : 64);
+    parts = [];
+    for(var i=0;i<n;i++) parts.push(spawn(true));
+  }
+  function spawn(any){
+    return {
+      x: Math.random()*W,
+      y: any ? Math.random()*H : H + 10,
+      r: .6 + Math.random()*1.9,
+      vy: -(.08 + Math.random()*.32),
+      vx: (Math.random()-.5)*.16,
+      a: .12 + Math.random()*.5,
+      tw: Math.random()*Math.PI*2,
+      ts: .004 + Math.random()*.012
+    };
+  }
+  function draw(animate){
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'lighter';
+    for(var i=0;i<parts.length;i++){
+      var p = parts[i];
+      p.tw += p.ts;
+      var alpha = p.a * (.55 + .45*Math.sin(p.tw));
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(240,205,140,' + alpha.toFixed(3) + ')';
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fill();
+      if(animate){
+        p.y += p.vy; p.x += p.vx;
+        if(p.y < -12 || p.x < -20 || p.x > W+20){ parts[i] = spawn(false); }
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function loop(){ draw(true); requestAnimationFrame(loop); }
+  size();
+  if(reduced){ draw(false); }
+  else { loop(); }
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt); rt = setTimeout(function(){ size(); if(reduced) draw(false); }, 180);
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) return;
+    if(reduced) draw(false);
+  });
+})();
+
+/* ---------------- boot ---------------- */
+document.querySelectorAll('.lang button').forEach(function(b){
+  b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); });
+});
+
+document.getElementById('factions').addEventListener('click', function(e){
+  var b = e.target.closest('.fbtn'); if(!b) return;
+  var was = filter;
+  filter = b.getAttribute('data-f');
+  renderHeroes(); renderBlurb();
+  if(was !== filter){
+    var top = document.getElementById('heroes').getBoundingClientRect().top + window.scrollY - 70;
+    if(window.scrollY > top) window.scrollTo({top: top, behavior:'smooth'});
+  }
+});
+applyLang(lang);
+})();
+</script>
+</body>
+</html>
