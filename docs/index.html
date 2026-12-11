@@ -415,12 +415,14 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
 
 /* hero sheet */
 #heroSheet .ov-in{width:min(780px,100%);display:grid;grid-template-columns:330px 1fr;overflow:hidden}
-.hs-art{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
-  background:radial-gradient(70% 60% at 50% 88%,var(--fc,#e6bd75),transparent 68%),
+.hs-art{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding:0 8px;
+  background:radial-gradient(52% 42% at 50% 84%,var(--fc,#e6bd75),transparent 72%),
              linear-gradient(180deg,#1b130b,#0b0806)}
-.hs-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,9,7,.55),rgba(12,9,7,.86));z-index:0}
+.hs-art::after{content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(180deg,rgba(13,10,8,.86) 0%,rgba(13,10,8,.66) 46%,rgba(13,10,8,.9) 100%)}
 .hs-art img{z-index:1}
-.hs-art img{position:relative;height:min(420px,52vh);height:min(420px,52svh);width:auto;object-fit:contain;
+.hs-art img{position:relative;width:100%;height:min(420px,52vh);height:min(420px,52svh);
+  object-fit:contain;object-position:center bottom;
   filter:drop-shadow(0 18px 30px rgba(0,0,0,.65));animation:rise .5s var(--ease) both}
 .hs-info{padding:26px clamp(20px,3vw,30px) 22px;min-width:0}
 .hs-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
@@ -451,7 +453,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
 @media (max-width:660px){
   #heroSheet .ov-in{grid-template-columns:1fr;width:100%}
   .hs-art{padding-top:44px}
-  .hs-art img{height:min(220px,30vh);height:min(220px,30svh)}
+  .hs-art img{height:min(220px,30vh);height:min(220px,30svh);padding:0 6px}
   .hs-info{padding:18px 18px 18px}
   .hs-info h2{font-size:24px}
   .ov{padding:0;place-items:end center}
