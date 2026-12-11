@@ -482,6 +482,56 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
   background:rgba(230,189,117,.05)}
 #privacy .box p{color:#ddcbb0}
 
+/* ============ trailer ============ */
+#trailer{padding-top:clamp(54px,7vw,92px)}
+#trailer .sec-head{max-width:720px;margin-left:auto;margin-right:auto;text-align:center}
+#trailer .eyebrow{justify-content:center}
+.trailer-frame{position:relative;max-width:1000px;margin:0 auto;border-radius:8px;overflow:hidden;
+  border:1px solid var(--line-2);background:#000;
+  box-shadow:0 44px 96px -44px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,235,190,.10)}
+.trailer-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.trailer-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:18px}
+.tr-chip{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(230,189,117,.05);white-space:nowrap}
+.tr-chip b{color:var(--gold-b);font-weight:800;letter-spacing:.1em}
+
+/* ============ notices ============ */
+.nlist{display:grid;border-top:1px solid var(--line)}
+.nitem{border-bottom:1px solid var(--line)}
+.nhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2vw,22px);
+  width:100%;text-align:left;padding:19px 6px;cursor:pointer;background:none;transition:background .25s var(--ease)}
+.nhead:hover{background:rgba(230,189,117,.035)}
+.nlead{display:flex;align-items:center;gap:12px;min-width:0}
+.nbadge{font-size:10.5px;font-weight:800;letter-spacing:.13em;line-height:1;padding:6px 9px;border-radius:4px;
+  border:1px solid currentColor;white-space:nowrap;text-transform:uppercase}
+.nbadge.update{color:var(--gold-b);background:rgba(230,189,117,.10)}
+.nbadge.notice{color:#93c7e9;background:rgba(74,163,216,.10)}
+.nbadge.event{color:var(--red-l);background:rgba(200,57,47,.12)}
+.ndate{font-size:12px;letter-spacing:.07em;color:var(--muted-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ntitle{font-size:15.5px;font-weight:600;line-height:1.5;color:var(--ivory);min-width:0;
+  transition:color .25s var(--ease)}
+.nitem.open .ntitle,.nhead:hover .ntitle{color:var(--gold-b)}
+.nchev{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--line);color:var(--gold);transition:transform .32s var(--ease),border-color .25s}
+.nitem.open .nchev{transform:rotate(180deg);border-color:var(--line-2)}
+.nbody{height:0;overflow:hidden;transition:height .38s var(--ease)}
+.nbody-in{padding:2px 6px 24px;margin-left:8px;padding-left:16px;border-left:1px solid var(--line-2);
+  display:grid;gap:13px}
+.nsummary{font-size:14.5px;line-height:1.78;color:#dccdb6}
+.nchanges{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.nchanges li{position:relative;padding-left:15px;font-size:14px;line-height:1.72;color:var(--muted)}
+.nchanges li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--gold-d)}
+.nchanges li b{color:var(--ivory);font-weight:600}
+.nfoot{margin-top:6px;font-size:12.5px;color:var(--muted-2)}
+.nfoot a{color:var(--gold);border-bottom:1px solid rgba(230,189,117,.3)}
+@media (max-width:620px){
+  .nhead{gap:10px;padding:16px 2px;align-items:start}
+  .nlead{flex-direction:column;align-items:flex-start;gap:7px;width:76px}
+  .ntitle{font-size:14.5px;line-height:1.5}
+  .nchev{width:21px;height:21px;margin-top:1px}
+  .nbody-in{padding-left:13px;margin-left:2px}
+}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -513,6 +563,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
       <a href="#modes" data-en="Game Modes">게임 모드</a>
       <a href="#heroes" data-en="Hero Codex">영웅 도감</a>
       <a href="#shots" data-en="Screenshots">스크린샷</a>
+      <a href="#notices" data-en="Notices">공지사항</a>
       <a href="#download" data-en="Download">다운로드</a>
     </nav>
     <div class="nav-right">
@@ -571,11 +622,33 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
   <div class="ticker-track" id="ticker"></div>
 </div>
 
+<!-- ================= TRAILER ================= -->
+<section class="sec" id="trailer">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">02</span> <span data-en="Official trailer">공식 홍보 영상</span></p>
+      <h2 data-en="The Realm, in Ten Seconds">한 장면으로 보는 천하</h2>
+      <p data-en="From a turtle-ship fleet rising out of the sunset to a cavalry clash in the embers — a cinematic trailer, not gameplay footage. Sound on.">붉은 석양 위로 솟는 거북선 함대부터 불티 튀는 기마 결투까지 — 실제 플레이 화면이 아닌 시네마틱 홍보 영상입니다. 소리를 켜고 봐 주세요.</p>
+    </div>
+    <div class="trailer-frame rv">
+      <video controls playsinline preload="metadata" poster="assets/trailer_poster.jpg"
+        width="1280" height="720" aria-label="아시아 제왕전 공식 홍보 영상">
+        브라우저가 영상을 재생하지 못합니다.
+      </video>
+    </div>
+    <div class="trailer-meta rv">
+      <span class="tr-chip"><b>0:10</b> <span data-en="Runtime">러닝타임</span></span>
+      <span class="tr-chip"><b>16:9</b> Cinematic</span>
+      <span class="tr-chip"><b>SOUND</b> <span data-en="War drums · orchestra">북소리 · 오케스트라</span></span>
+    </div>
+  </div>
+</section>
+
 <!-- ================= MODES ================= -->
 <section class="sec" id="modes">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow"><span class="num">02</span> <span data-en="Game modes">게임 모드</span></p>
+      <p class="eyebrow"><span class="num">03</span> <span data-en="Game modes">게임 모드</span></p>
       <h2 data-en="Four Ways to War">네 가지 전장</h2>
       <p data-en="From a single decisive battle to a 30-turn coalition war — as deep as you want to go.">한 판의 승부부터 30턴 연합전까지, 원하는 만큼 깊게.</p>
     </div>
@@ -634,7 +707,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <section class="sec" id="heroes">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow"><span class="num">03</span> <span data-en="Hero codex">영웅 도감</span></p>
+      <p class="eyebrow"><span class="num">04</span> <span data-en="Hero codex">영웅 도감</span></p>
       <h2 data-en="Five Factions, Thirty-Five Heroes">다섯 세력, 서른다섯 영웅</h2>
       <p data-en="Tap a faction to open its codex, then tap a card for stats and a signature skill.">탭을 눌러 세력별 도감을 열어 보세요. 카드를 누르면 능력치와 고유 스킬이 나옵니다.</p>
     </div>
@@ -651,7 +724,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <section class="sec" id="shots">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow"><span class="num">04</span> <span data-en="Screenshots">스크린샷</span></p>
+      <p class="eyebrow"><span class="num">05</span> <span data-en="Screenshots">스크린샷</span></p>
       <h2 data-en="Real Gameplay">실제 플레이 화면</h2>
       <p data-en="The 22-city map of East Asia, wall-to-wall siege battles, duels, and 30-turn team play.">22개 거점의 동아시아 지도, 성벽 공방전, 일기토, 30턴 팀플레이.</p>
     </div>
@@ -704,13 +777,26 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
   </div>
 </section>
 
+<!-- ================= NOTICES ================= -->
+<section class="sec" id="notices">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">06</span> <span data-en="Notices">공지사항</span></p>
+      <h2 data-en="Notices &amp; Updates">공지사항 · 업데이트 소식</h2>
+      <p data-en="Patch notes, notices and events, newest first. Tap a line to open the full changelog.">패치노트와 점검·이벤트 소식을 최신순으로 모았습니다. 줄을 누르면 전체 변경 내역이 펼쳐집니다.</p>
+    </div>
+    <div class="nlist rv" id="nlist"></div>
+    <p class="nfoot rv" data-en="Bugs and suggestions · lubme486@naver.com">버그 제보 · 건의 · lubme486@naver.com</p>
+  </div>
+</section>
+
 <!-- ================= DOWNLOAD ================= -->
 <section class="sec" id="download">
   <div class="wrap">
     <div class="dl rv">
       <div class="dl-in">
         <div class="dl-copy">
-          <p class="eyebrow"><span class="num">05</span> <span data-en="Download">다운로드</span></p>
+          <p class="eyebrow"><span class="num">07</span> <span data-en="Download">다운로드</span></p>
           <h2 data-en="Take the Realm, Tonight">지금, 천하를 차지하세요</h2>
           <p data-en="Asia Emperors is free to download and play. It currently ships as an Android test build (APK).">아시아 제왕전은 무료로 내려받아 바로 플레이할 수 있습니다. 지금은 Android 테스트 빌드(APK)로 배포 중입니다.</p>
           <div class="dl-cta">
@@ -1025,6 +1111,74 @@ var SHOTS = [
   {src:'assets/shots/team.jpg', ko:'30턴 팀플레이', en:'30-Turn Team Play'}
 ];
 
+/* ---------------- notices (공지사항) --------------
+   새 소식은 배열 맨 위에 넣으면 가장 최근 항목으로 표시됩니다.
+   badge: 'update' | 'notice' | 'event' */
+var NOTICE_KIND = {update:{ko:'업데이트',en:'UPDATE'}, notice:{ko:'공지',en:'NOTICE'}, event:{ko:'이벤트',en:'EVENT'}};
+var NOTICES = [
+ {
+  id:'v100', badge:'update', date:'2026.12.11',
+  ko:{ title:'v1.0.0 패치노트 — 연합전 내 영웅 출진 · BGM 백그라운드 정지 · 재야 영웅 상향',
+       summary:'첫 정식 버전 v1.0.0입니다. 연합전에서 내 영웅을 직접 출진시키고, 앱을 내려도 배경음이 남지 않으며, 재야 영웅 다섯 명이 전장에서 더 무거워졌습니다.',
+       items:[
+         '<b>연합전 내 영웅 출진</b> — 30턴 팀플레이에서도 내 영웅을 최대 3명까지 데려갑니다. 진화·초월 수치가 그대로 적용됩니다.',
+         '<b>BGM 백그라운드 정지</b> — 다른 앱으로 넘어가면 배경음이 멈추고, 돌아오면 보던 흐름에서 다시 이어집니다.',
+         '<b>재야 영웅 상향</b> — 항우 · 여포 · 광개토대왕 · 한신 · 바투의 전투력과 고유 스킬을 다시 조율했습니다.',
+         '<b>공성전 “다음 턴” 무반응 수정</b> — 성벽 공방에서 턴이 넘어가지 않던 문제를 고쳤습니다.',
+         '<b>지도 · 전투 화면 풀블리드 정리</b> — 위아래 여백 없이 화면을 꽉 채우는 레이아웃으로 다듬었습니다.'
+       ]},
+  en:{ title:'v1.0.0 patch notes — heroes in coalition war, BGM stops in background, free lords buffed',
+       summary:'The first full release, v1.0.0. Bring your own heroes into coalition war, music now stops when you leave the app, and the five free lords hit harder.',
+       items:[
+         '<b>Heroes in coalition war</b> — bring up to three of your own heroes into 30-turn team play, with evolution and transcendence applied as they are.',
+         '<b>BGM stops in the background</b> — music pauses when you switch to another app and picks up where you left off.',
+         '<b>Free lords buffed</b> — power and signature skills retuned for Xiang Yu, Lü Bu, Gwanggaeto, Han Xin and Batu.',
+         '<b>Siege “next turn” fixed</b> — the wall battle no longer stalls between turns.',
+         '<b>Full-bleed layout</b> — map and battle screens now fill the display, edge to edge.'
+       ]}
+ },
+ {
+  id:'march-supply', badge:'update', date:'2026.12.11',
+  ko:{ title:'1턴 진군·보급 전략 및 전투 중앙 연출 4종 추가',
+       summary:'한 턴에 진군할 방향을 하나 고르는 규칙과, 거점에서 거둬들이는 보급으로 병력을 키우는 흐름을 넣었습니다. 전투 무대 중앙에는 판세를 읽게 하는 연출 4종이 들어갑니다.',
+       items:[
+         '<b>1턴 진군</b> — 한 턴에 진군할 방향을 하나 고르고 움직입니다. 넓게 벌린 전선은 수비가 얇아지고, 한 곳에 모으면 뒤가 빕니다.',
+         '<b>보급 전략</b> — 점령한 거점에서 3턴마다 세금이 들어옵니다(성벽 Lv.1 +4 · Lv.2 +6 · Lv.3 +8 은화). 성벽을 올릴수록 병력을 더 키울 수 있습니다.',
+         '<b>병종 상성</b> — 보병 &gt; 기병 &gt; 화포·궁 &gt; 보병, 수군은 수상에서 우세합니다.',
+         '<b>전투 중앙 연출 4종</b> — 개전 · 상성 우세 · 성벽 붕괴 · 승리 연출을 전투 무대 중앙에서 보여 줍니다.'
+       ]},
+  en:{ title:'One-turn march, supply strategy, and four new central battle effects',
+       summary:'A march rule that asks for one direction per turn and a supply loop that grows your army out of the strongholds you hold. Four new effects now play at the centre of the battle stage.',
+       items:[
+         '<b>One-turn march</b> — you pick one direction per turn. A wide front thins your defence; bunching up leaves your rear open.',
+         '<b>Supply strategy</b> — held strongholds pay tax every three turns (walls Lv.1 +4 · Lv.2 +6 · Lv.3 +8 silver). Higher walls fund a bigger army.',
+         '<b>Unit counters</b> — infantry &gt; cavalry &gt; guns and bows &gt; infantry, with the navy ruling the water.',
+         '<b>Four central effects</b> — engagement, counter advantage, wall breach and victory, played at the centre of the battle stage.'
+       ]}
+ },
+ {
+  id:'site-open', badge:'notice', date:'2026.12.11',
+  ko:{ title:'아시아 제왕전 공식 홈페이지 오픈 및 Android 테스트 APK 배포',
+       summary:'아시아 제왕전 공식 홈페이지를 열었습니다. 다섯 세력 35명 영웅 도감, 실제 플레이 스크린샷, 공식 홍보 영상을 한곳에서 보고, Android 테스트 빌드를 바로 내려받을 수 있습니다.',
+       items:[
+         '<b>공식 홈페이지 오픈</b> — 세력별 영웅 도감 35명, 게임 모드 4종, 실제 플레이 스크린샷, 한국어·English 지원.',
+         '<b>Android 테스트 APK 배포</b> — v1.0.0 디버그 빌드를 무료로 내려받아 설치할 수 있습니다.',
+         '<b>설치 안내</b> — APK는 직접 설치하는 파일이라 기기에서 “출처를 알 수 없는 앱” 설치 허용을 물어볼 수 있습니다.',
+         '<b>Google Play 정식 출시 준비 중</b> — 계정 서버 · 인앱 결제 · BGM · 초보자 튜토리얼을 마무리한 뒤 정식 출시합니다.',
+         '<b>문의</b> — 버그 제보와 건의는 lubme486@naver.com으로 보내 주세요.'
+       ]},
+  en:{ title:'The official Asia Emperors site is live, and the Android test APK is out',
+       summary:'The official home page is open. Browse the 35-hero codex, real gameplay screenshots and the official trailer in one place, and install the Android test build right away.',
+       items:[
+         '<b>Official site open</b> — 35 heroes by faction, four game modes, real gameplay screenshots, in Korean and English.',
+         '<b>Android test APK</b> — the v1.0.0 debug build is free to download and install.',
+         '<b>Installing</b> — an APK is installed directly, so your device may ask you to allow installs from unknown sources.',
+         '<b>Google Play release in preparation</b> — account servers, in-app purchases, music and a beginner tutorial come first.',
+         '<b>Contact</b> — bug reports and suggestions to lubme486@naver.com.'
+       ]}
+ }
+];
+
 /* ---------------- state ---------------- */
 var html = document.documentElement;
 var lang = 'ko';
@@ -1058,6 +1212,7 @@ function applyLang(l){
   renderHeroes();
   renderBlurb();
   buildTicker();
+  renderNotices();
   if(!heroSheet.hidden) showHero(sheetIdx, true);
   if(!lightbox.hidden) showShot(lbIdx, true);
 }
@@ -1311,6 +1466,83 @@ else { document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('
     if(document.hidden) return;
     if(reduced) draw(false);
   });
+})();
+
+/* ---------------- notices ---------------- */
+var openNotices = {};
+function renderNotices(){
+  var host = document.getElementById('nlist');
+  if(!host) return;
+  host.innerHTML = NOTICES.map(function(n){
+    var L = (lang === 'en') ? n.en : n.ko;
+    var isOpen = !!openNotices[n.id];
+    return '<article class="nitem' + (isOpen ? ' open' : '') + '" data-id="' + n.id + '">' +
+      '<button type="button" class="nhead" aria-expanded="' + isOpen + '" aria-controls="nb-' + n.id + '">' +
+        '<span class="nlead"><span class="nbadge ' + n.badge + '">' + NOTICE_KIND[n.badge][lang === 'en' ? 'en' : 'ko'] + '</span>' +
+          '<span class="ndate">' + n.date + '</span></span>' +
+        '<span class="ntitle">' + esc(L.title) + '</span>' +
+        '<span class="nchev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>' +
+      '</button>' +
+      '<div class="nbody" id="nb-' + n.id + '" role="region"><div class="nbody-in">' +
+        '<p class="nsummary">' + esc(L.summary) + '</p>' +
+        '<ul class="nchanges">' + L.items.map(function(it){ return '<li>' + it + '</li>'; }).join('') + '</ul>' +
+      '</div></div>' +
+    '</article>';
+  }).join('');
+  /* keep the ones the visitor already opened open, at their natural height */
+  host.querySelectorAll('.nitem.open .nbody').forEach(function(b){ b.style.height = 'auto'; });
+  bindNotices();
+}
+function bindNotices(){
+  document.querySelectorAll('#nlist .nhead').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentNode;
+      var body = item.querySelector('.nbody');
+      var id = item.getAttribute('data-id');
+      if(item.classList.contains('open')){
+        body.style.height = body.scrollHeight + 'px';
+        requestAnimationFrame(function(){ body.style.height = '0px'; });
+        item.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        delete openNotices[id];
+      } else {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        openNotices[id] = true;
+        body.style.height = body.firstElementChild.offsetHeight + 'px';
+        setTimeout(function(){ if(item.classList.contains('open')) body.style.height = 'auto'; }, 400);
+      }
+    });
+  });
+}
+
+/* ---------------- trailer source ----------------
+   The web copies stream assets/trailer.mp4. The mini-app page can only carry
+   images, scripts and fonts, so that file is missing there and the player uses
+   the same cut embedded in assets/trailer_data.js (540p, ~1.7MB). */
+(function(){
+  var v = document.querySelector('#trailer video');
+  if(!v) return;
+  var mode = '';
+  function embedded(){
+    if(mode === 'embedded') return; mode = 'embedded';
+    if(window.ASIA_TRAILER_SRC){ v.src = window.ASIA_TRAILER_SRC; v.load(); return; }
+    var s = document.createElement('script');
+    s.src = 'assets/trailer_data.js';
+    s.onload = function(){ if(window.ASIA_TRAILER_SRC){ v.src = window.ASIA_TRAILER_SRC; v.load(); } };
+    document.head.appendChild(s);
+  }
+  function file(){
+    if(mode === 'file') return; mode = 'file';
+    v.src = 'assets/trailer.mp4';
+    v.load();
+  }
+  v.addEventListener('error', embedded);
+  try {
+    fetch('assets/trailer.mp4', {method:'HEAD'})
+      .then(function(r){ if(r.ok) file(); else embedded(); })
+      .catch(embedded);
+  } catch(e){ embedded(); }
 })();
 
 /* ---------------- boot ---------------- */
