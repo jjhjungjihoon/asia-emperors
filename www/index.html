@@ -2414,6 +2414,10 @@
   .owned-chip.shake { animation: ocShake .3s ease; }
   @keyframes ocShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 
+  /* ♾️ 팀플레이 로비 : 내 영웅 출진 — 새 게임 모달과 같은 카드, 폭에 맞춰 2열 유지 */
+  .team-screen .owned-picker.tm-owned { margin: 0; padding: 8px 9px; }
+  .team-screen .owned-picker.tm-owned .owned-grid { gap: 5px; margin-top: 6px; }
+
   .pill.silver { background: linear-gradient(180deg, #3d4752 0%, #232a33 100%); border-color: #b9c3cf; color: #eef3f8; }
 
   /* ══════════════════════════════════════════════════════════════
@@ -5442,6 +5446,17 @@
     </button>
   </div>
 
+  <!-- ♾️ 내 영웅 출진 — AI 연합전 · 멀티 방 모두 공통 (싱글 새 게임과 같은 선택 UI) -->
+  <div class="owned-picker tm-owned" id="tmOwnedPicker">
+    <div class="op-head">
+      <span>♾️ 데려갈 내 영웅 <span style="font-weight:700; color:#a99271;">(최대 3명)</span></span>
+      <span class="op-count" id="tmOwnedPickCount">0 / 3명 선택</span>
+    </div>
+    <div class="hero-filter-row" id="tmOwnedFilterRow"></div>
+    <div class="owned-grid" id="tmOwnedGrid"></div>
+    <div class="op-note" id="tmOwnedNote"></div>
+  </div>
+
   <!-- 🤝 AI 동맹 연합 대전 -->
   <div class="tm-panel on" id="tmPanelAi">
     <div class="tm-box">
@@ -6626,6 +6641,19 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
       zh: '♾️ 随行英雄 {1} 加入了{2}军首都{3}！(在武将页配置到任意据点)',
       ja: '♾️ 連れてきた英雄 {1} が{2}軍の首都{3}に合流しました！(武将タブで任意の拠点に配置)',
       mn: '♾️ Дасан баатрууд {1} {2} армийн нийслэл {3}-д нэгдлээ! (Жанжин табаас аль ч цайзад байрлуулна уу)'
+    }],
+    /* ♾️ 내 영웅 출진 : 새 게임 · 연합전 공용 안내 (몇 명 데려가는지) */
+    [/^이번 판에 데려갈 내 영웅 (\d+)명 — 시작하는 세력 수도로 합류해 계정의 ★\/🌟 그대로 시작합니다$/, {
+      en: 'Bringing {1} heroes this run — they start in your faction capital at your account ★/🌟',
+      zh: '本局随行英雄 {1} 名 — 加入起始势力首都，以账号的 ★/🌟 出战',
+      ja: '今回連れて行く英雄 {1} 名 — 開始勢力の首都に合流し、アカウントの ★/🌟 のまま出陣',
+      mn: 'Энэ тоглолтод {1} баатар дагуулна — эхлэх улсын нийслэлд нэгдэж, бүртгэлийн ★/🌟-ээр гарна'
+    }],
+    [/^고른 영웅 없음 — 내 영웅 없이 시작합니다 \(소장 영웅은 각 세력 소속 그대로\)$/, {
+      en: 'No heroes picked — you start without them (owned heroes stay with their factions)',
+      zh: '未选择英雄 — 不带英雄开始（已有英雄仍属各自势力）',
+      ja: '英雄未選択 — 英雄なしで開始（所持英雄は各勢力のまま）',
+      mn: 'Баатар сонгоогүй — баатруудгүй эхэлнэ (эзэмшсэн баатрууд улсдаа үлдэнэ)'
     }]
   ];
 
@@ -7682,7 +7710,7 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
     }
 
     function play(scene) {
-      if (!on) return false;
+      if (!on || paused) return false;
       if (SCENES.indexOf(scene) < 0) scene = 'map';
       if (!ctx()) return false;
       try { if (ac.state !== 'running') return false; } catch (e) { return false; }
@@ -7737,6 +7765,58 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
       } catch (e) { return 'map'; }
     }
 
+    // ── 🌙 앱 라이프사이클 : 백그라운드 = 스케줄러 정지 + 마스터 게인 페이드 + AudioContext suspend
+    //    포그라운드 복귀 = AudioContext resume + 스케줄러 재개 (유저가 BGM 을 껐으면 꺼진 채 유지)
+    let paused = false, suspendTimer = null;
+
+    function isHidden() {
+      try {
+        if (!document) return false;
+        if (typeof document.hidden === 'boolean' && document.hidden) return true;
+        return document.visibilityState === 'hidden';
+      } catch (e) { return false; }
+    }
+
+    function suspendCtx() {
+      if (!ac || typeof ac.suspend !== 'function') return false;
+      try {
+        if (ac.state === 'running') {
+          const p = ac.suspend();
+          if (p && p.catch) p.catch(function () {});
+        }
+        return true;
+      } catch (e) { return false; }
+    }
+
+    // 앱이 내려가면 : 타이머 즉시 정지 → 0.2초 페이드 → AudioContext 도 잠재운다 (배터리·매너)
+    function pauseForBackground() {
+      paused = true;
+      silence(0.2);
+      if (suspendTimer) { clearTimeout(suspendTimer); suspendTimer = null; }
+      suspendTimer = setTimeout(function () {
+        suspendTimer = null;
+        if (paused) suspendCtx();
+      }, 260);
+      try { stats.pauses = (stats.pauses || 0) + 1; } catch (e) {}
+      return true;
+    }
+
+    // 다시 올라오면 : AudioContext 를 깨우고, 유저가 켜 둔 상태면 그 자리에서 이어서 재생
+    function resumeFromBackground() {
+      const wasPaused = paused;
+      paused = false;
+      if (suspendTimer) { clearTimeout(suspendTimer); suspendTimer = null; }
+      if (!on) { renderToggle(); return false; }
+      if (!wasPaused) { sync(); return false; }
+      try { stats.resumes = (stats.resumes || 0) + 1; } catch (e) {}
+      if (!ac) { sync(); return false; }
+      let p = null;
+      try { if (ac.state === 'suspended' && typeof ac.resume === 'function') p = ac.resume(); } catch (e) { p = null; }
+      const again = function () { if (!paused && on) sync(); };
+      if (p && p.then) p.then(again, again); else again();
+      return true;
+    }
+
     function renderToggle() {
       ['bgmToggle', 'bgmLobbyToggle'].forEach(function (id) {
         const btn = document.getElementById(id);
@@ -7750,6 +7830,8 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
     }
 
     function sync() {
+      // 🌙 백그라운드(홈 버튼·화면 끄기·다른 앱)에서는 0.7초 주기 sync 가 음악을 되살리지 못하게 막는다
+      if (paused || isHidden()) { if (cur) silence(0.2); return false; }
       const want = on ? wantScene() : null;
       if (!want) { if (cur) silence(); return false; }
       if (!ctx()) return false;
@@ -7780,11 +7862,26 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
       // 첫 제스처 → SFX 가 AudioContext 를 열면 sync 가 음악을 시작한다
       setInterval(sync, 700);
       setTimeout(sync, 400);
-      // 앱을 내리면 소리를 멈추고(배터리·매너), 다시 열면 이어서
+      // 🌙 앱을 내리면 소리를 멈추고(배터리·매너), 다시 열면 이어서 — 안드로이드 웹뷰 포함
+      //   · visibilitychange/hidden : 홈 버튼 · 화면 끄기 · 다른 앱 전환 (가장 널리 쓰인다)
+      //   · pagehide/pageshow : 페이지가 백그라운드·bfcache 로 갈 때
+      //   · pause/resume : Capacitor · Cordova 앱 라이프사이클 이벤트
+      //   · freeze/resume : 백그라운드 동결(절전) 상태
+      const onHide = function () { pauseForBackground(); };
+      const onShow = function () { resumeFromBackground(); };
       try {
         document.addEventListener('visibilitychange', function () {
-          if (document.hidden) silence(0.2); else sync();
+          if (isHidden()) onHide(); else onShow();
         });
+        document.addEventListener('pagehide', onHide);
+        window.addEventListener('pagehide', onHide);
+        document.addEventListener('pageshow', onShow);
+        window.addEventListener('pageshow', onShow);
+        document.addEventListener('freeze', onHide);
+        document.addEventListener('pause', onHide);
+        window.addEventListener('pause', onHide);
+        document.addEventListener('resume', onShow);
+        window.addEventListener('resume', onShow);
       } catch (e) {}
     }
 
@@ -7799,7 +7896,12 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
       scene: function () { return cur; },
       wantScene: wantScene,
       stats: stats,
-      _reset: function () { silence(0); ac = null; bus = null; bar = 0; nextT = 0; stats.notes = 0; stats.bars = 0; stats.starts = 0; stats.scene = null; }
+      // 🌙 라이프사이클 상태 (테스트·진단용)
+      isPaused: function () { return paused; },
+      audioState: function () { try { return ac ? ac.state : null; } catch (e) { return null; } },
+      pauseForBackground: pauseForBackground,
+      resumeFromBackground: resumeFromBackground,
+      _reset: function () { silence(0); paused = false; if (suspendTimer) { clearTimeout(suspendTimer); suspendTimer = null; } ac = null; bus = null; bar = 0; nextT = 0; stats.notes = 0; stats.bars = 0; stats.starts = 0; stats.scene = null; }
     };
   })();
   try { window.CHEONHA_BGM = BGM; } catch (e) {}
@@ -8111,11 +8213,13 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
     { id: 'lumeng',    icon: '📜', name: '여몽',   owner: 'wu', city: 'jianye',  war: 82, int: 86, skill: '오하아몽', desc: '적 28% 선제 화공 + 전투력+25%', loyalty: 93, special: 'fire22', tier: 'lieutenant' },
     { id: 'luxun',     icon: '🪭', name: '육손',   owner: 'wu', city: 'chibi',   war: 76, int: 90, skill: '이릉 화공', desc: '적 28% 선제 화공 + 전투력+25%', loyalty: 94, special: 'fire22', tier: 'lieutenant' },
     // ── 시대초월 무소속 (재야) ──
-    { id: 'xiangyu',   icon: '🪓', name: '항우(초패왕)', owner: 'free', city: null, war: 100, int: 70, skill: '역발산기개세', desc: '공격력 +65% · 일기토 최강 (군자금 100)', loyalty: 75, cost: 100, special: 'overlord', shopOnly: true, tier: 'rare' },
-    { id: 'lubu',      icon: '👹', name: '여포',         owner: 'free', city: null, war: 99,  int: 45, skill: '천하무쌍',     desc: '전투력 +45% & 적 동요 (군자금 85)', loyalty: 65, cost: 85, special: 'lubu', shopOnly: true, tier: 'rare' },
-    { id: 'gwanggaeto',icon: '🦁', name: '광개토대왕',   owner: 'free', city: null, war: 95,  int: 92, skill: '영락태왕',     desc: '공+45% & 점령지 세수·식량 +10 (군자금 95)', loyalty: 92, cost: 95, special: 'taewang', shopOnly: true, tier: 'rare' },
-    { id: 'hanshin',   icon: '🎯', name: '한신',         owner: 'free', city: null, war: 86,  int: 99, skill: '배수진',       desc: '열세 시 공+75% 역전 버프 (군자금 80)', loyalty: 80, cost: 80, special: 'baesujin', shopOnly: true, tier: 'hero' },
-    { id: 'batu',      icon: '🏹', name: '바투',         owner: 'free', city: null, war: 95,  int: 86, skill: '킵차크 철기 돌격', desc: '기병 폭발 돌격 & 적 사기 폭락 (군자금 90)', loyalty: 92, cost: 90, special: 'kipchak', shopOnly: true, tier: 'hero' }
+    //  ♾️ 소장 후 '내 영웅 출진'으로만 만나는 재야 영웅 — 기본 능력치를 한 단계 올려 메리트를 준다
+    //     (항우·여포·광개토대왕·한신·바투 : 무력·지력 +6)
+    { id: 'xiangyu',   icon: '🪓', name: '항우(초패왕)', owner: 'free', city: null, war: 106, int: 76, skill: '역발산기개세', desc: '공격력 +65% · 일기토 최강 (군자금 100)', loyalty: 75, cost: 100, special: 'overlord', shopOnly: true, tier: 'rare' },
+    { id: 'lubu',      icon: '👹', name: '여포',         owner: 'free', city: null, war: 105, int: 51, skill: '천하무쌍',     desc: '전투력 +45% & 적 동요 (군자금 85)', loyalty: 65, cost: 85, special: 'lubu', shopOnly: true, tier: 'rare' },
+    { id: 'gwanggaeto',icon: '🦁', name: '광개토대왕',   owner: 'free', city: null, war: 101, int: 98, skill: '영락태왕',     desc: '공+45% & 점령지 세수·식량 +10 (군자금 95)', loyalty: 92, cost: 95, special: 'taewang', shopOnly: true, tier: 'rare' },
+    { id: 'hanshin',   icon: '🎯', name: '한신',         owner: 'free', city: null, war: 92,  int: 105, skill: '배수진',       desc: '열세 시 공+75% 역전 버프 (군자금 80)', loyalty: 80, cost: 80, special: 'baesujin', shopOnly: true, tier: 'hero' },
+    { id: 'batu',      icon: '🏹', name: '바투',         owner: 'free', city: null, war: 101, int: 92, skill: '킵차크 철기 돌격', desc: '기병 폭발 돌격 & 적 사기 폭락 (군자금 90)', loyalty: 92, cost: 90, special: 'kipchak', shopOnly: true, tier: 'hero' }
   ];
 
   // ♾️ 캐시샵 영구 소장(내 캐릭) 가능 영웅 — GENERALS_BASE 35명 전원(부관 15 포함)
@@ -8781,6 +8885,10 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
       state.alliances[k] = PERMANENT_TURNS;
     });
     state.selectedCity = Object.keys(state.cities).find(id => state.cities[id].owner === plan.playerFaction) || state.selectedCity;
+    // ♾️ 내 영웅 출진 : 고른 최대 3명(진화 ★ · 초월 🌟 · 재야 영웅 포함)이 내 수도로 합류 — 싱글 새 게임과 같은 로직
+    state.deployedOwnedIds = pickDeployIds(Array.isArray(o.ownedIds) ? o.ownedIds : currentDeployPick());
+    applyMetaToState(state);
+    state.selectedCity = Object.keys(state.cities).find(id => state.cities[id].owner === state.player) || state.selectedCity;
     mode = null;
     const allyTxt = teamFactionNames(myTeamSide()).filter(n => n !== FACTIONS[plan.playerFaction].name).join(' · ') || '없음';
     const foeTxt = teamFactionNames(foeTeamSide()).join(' · ') || '없음';
@@ -15059,18 +15167,19 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
     return true;
   }
 
-  function renderOwnedPicker() {
-    const grid = document.getElementById('ownedGrid');
+  // 선택 그리드 한 벌을 그린다 — 새 게임 모달 · 🤝 팀플레이 로비가 같은 UI 를 쓴다
+  function renderOwnedPickerInto(idsx) {
+    const grid = document.getElementById(idsx.grid);
     if (!grid) return;
-    const chipRow = document.getElementById('ownedFilterRow');
+    const chipRow = document.getElementById(idsx.filterRow);
     if (chipRow) chipRow.innerHTML = heroFilterChipsInner('pick');
     const fk = heroFilterOf('pick');
     const allOwned = lobbyHeroIds();
     const owned = heroSortInfos(allOwned.map(id => lobbyHeroInfo(id)).filter(info => heroFactionMatch(info.id, fk)));
     const picked = currentDeployPick();
-    const cnt = document.getElementById('ownedPickCount');
+    const cnt = document.getElementById(idsx.count);
     if (cnt) cnt.textContent = `${picked.length} / ${OWNED_DEPLOY_MAX}명 선택`;
-    const note = document.getElementById('ownedNote');
+    const note = document.getElementById(idsx.note);
 
     if (!owned.length) {
       grid.innerHTML = allOwned.length
@@ -15110,6 +15219,12 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
         ? `이번 판에 데려갈 내 영웅 ${picked.length}명 — 시작하는 세력 수도로 합류해 계정의 ★/🌟 그대로 시작합니다`
         : `고른 영웅 없음 — 내 영웅 없이 시작합니다 (소장 영웅은 각 세력 소속 그대로)`;
     }
+  }
+
+  // 새 게임 모달 + 팀플레이 로비의 두 그리드를 함께 갱신한다
+  function renderOwnedPicker() {
+    renderOwnedPickerInto({ grid: 'ownedGrid', filterRow: 'ownedFilterRow', count: 'ownedPickCount', note: 'ownedNote' });
+    renderOwnedPickerInto({ grid: 'tmOwnedGrid', filterRow: 'tmOwnedFilterRow', count: 'tmOwnedPickCount', note: 'tmOwnedNote' });
   }
 
   // 로비 카드 테두리 : 1~2★ 초록 · 3★ 파랑 · 4★ 보라 · 5★ 노랑 · 초월 프리즘
@@ -16632,6 +16747,8 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
         <div>🏁 30턴 종료 시 팀 합산 거점 → 동률이면 총병력 우세 팀 승리 · 난이도 🔵 보통</div>`;
     }
     setText('tmAllyHint', `${(tmDraft.allies || []).length}/2 선택 · 최소 1`);
+    // ♾️ 내 영웅 출진 — 싱글 새 게임과 같은 선택 카드 (AI 연합전 · 멀티 방 공통)
+    try { renderOwnedPicker(); } catch (e) {}
 
     // 🌐 서버 안내
     const notice = teamEl('tmSrvNotice');
