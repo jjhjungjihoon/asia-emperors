@@ -51,7 +51,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
 
       - name: 🟢 Node 20
         uses: actions/setup-node@v4
