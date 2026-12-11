@@ -4764,6 +4764,101 @@
     html:not([data-fs="1"]):not([data-rot="1"]) .battle-actions #btnCloseBattleView { padding: 6px 8px !important; font-size: 11px !important; }
   }
 
+  /* ══════════════════════════════════════════════════════════════════
+     ✂️ 상단 HUD 압축 (2026-12-11 · 세로/가로 공통)
+     ① 지도 오버레이에 이미 있는 재화(군자금·식량·은화)는 HUD에서 숨긴다
+     ② 유틸 버튼은 오른쪽 빈 공간으로 → 세로 2줄(=제목줄+칩줄), 가로 1줄
+     ③ 세로 기본화면의 '패널 접기' 바 제거 (패널이 그 자리로 올라온다)
+     ④ 출진·징병·내정 높이 30% 축소 + 부가 텍스트 한 줄로 정리
+     ⚠️ 몰입 모드(html[data-fs]/[data-rot])는 자체 .fs-hud 를 쓰므로 건드리지 않는다.
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* 칩·버튼 묶음 : 기본(가로·데스크톱)에서는 예전처럼 한 흐름에 섞는다 */
+  .hud-pills, .hud-tools { display: contents; }
+
+  /* ① 중복 재화 숨김 — 지도 우측 상단 오버레이가 같은 값을 보여준다 */
+  html:not([data-fs="1"]):not([data-rot="1"]) .hud #goldPill,
+  html:not([data-fs="1"]):not([data-rot="1"]) .hud #foodPill,
+  html:not([data-fs="1"]):not([data-rot="1"]) .hud #silverPill { display: none; }
+
+  /* ② BGM 은 아이콘+상태점만 (툴팁·aria-label 은 그대로) — 유틸 버튼이 좁아진다 */
+  html:not([data-fs="1"]):not([data-rot="1"]) .hud .bgm-toggle .bgm-label { display: none; }
+  html:not([data-fs="1"]):not([data-rot="1"]) .hud .bgm-toggle::before { content: '🎵'; font-size: 11px; line-height: 1; }
+
+  /* ④ 핵심 3버튼 : 상하 길이 약 30% 축소 (54px → 38px 내외) */
+  html:not([data-fs="1"]):not([data-rot="1"]) .quick-acts { grid-template-columns: 1fr 1.2fr 1fr; gap: 5px; margin-top: 6px; }
+  html:not([data-fs="1"]):not([data-rot="1"]) .quick-acts .act-btn { padding: 5px 5px; gap: 1px; }
+  html:not([data-fs="1"]):not([data-rot="1"]) .quick-acts .act-title { font-size: 12px; line-height: 1.18; }
+  html:not([data-fs="1"]):not([data-rot="1"]) .quick-acts .act-sub {
+    font-size: 8px; line-height: 1.14; letter-spacing: -0.1px; white-space: nowrap;
+  }
+  /* 바로 아래 증축·턴 종료도 같은 리듬으로 살짝 낮춘다 */
+  html:not([data-fs="1"]):not([data-rot="1"]) .sub-acts { grid-template-columns: 1fr 1.2fr; gap: 5px; margin-top: 5px; }
+  html:not([data-fs="1"]):not([data-rot="1"]) .sub-acts .act-btn { padding: 6px 5px; }
+  html:not([data-fs="1"]):not([data-rot="1"]) .sub-acts .end-turn-btn { padding: 7px 6px; font-size: 14.5px; }
+
+  /* ②③ 세로 기본화면 : 제목(좌) + 유틸(우상단) 2줄, 상태칩 1줄 — 접기 바 없음 */
+  @media (orientation: portrait) {
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "title tools" "pills pills";
+      column-gap: 6px; row-gap: 4px;
+      padding: calc(5px + env(safe-area-inset-top)) 9px 6px;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-title { grid-area: title; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-stats { display: contents; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-pills,
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-tools {
+      position: relative; z-index: 1; display: flex; align-items: center;
+      flex-wrap: wrap; gap: 4px; min-width: 0;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-pills { grid-area: pills; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-tools { grid-area: tools; justify-content: flex-end; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-name { font-size: 14.5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-sub { font-size: 10.5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .seal { width: 27px; height: 27px; font-size: 12.5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .pill { padding: 2px 7px; font-size: 10.5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .btn-sm,
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .bgm-toggle,
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .th-lang-btn {
+      padding: 3px 7px; font-size: 10.5px; height: 24px;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .side-col .panel-toggle-btn { display: none; }
+    /* 다른 언어는 라벨·문장이 길다 — 버튼 글자를 줄이고 부제는 두 줄까지 감싼다 */
+    html:not([lang="ko"]) .hud .hud-tools .btn-sm,
+    html:not([lang="ko"]) .hud .hud-tools .bgm-toggle,
+    html:not([lang="ko"]) .hud .hud-tools .th-lang-btn { font-size: 10px; padding: 2px 6px; }
+    html:not([lang="ko"]) .hud .hud-sub { font-size: 9.5px; line-height: 1.22; max-width: 42vw; }
+  }
+
+  /* 좁은 세로폰(360px급) : 유틸 버튼을 한 단계 더 줄여 2줄에 담는다 */
+  @media (orientation: portrait) and (max-width: 380px) {
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .btn-sm,
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .bgm-toggle,
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .th-lang-btn { font-size: 10px; padding: 2px 5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-tools { gap: 3px; }
+  }
+
+  /* ② 가로 기본화면 : 전부 한 줄 — 지도·패널에 높이를 내준다 */
+  @media (orientation: landscape) {
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud {
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      align-items: center; column-gap: 8px; row-gap: 3px; padding: 3px 9px;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-title { grid-column: 1; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-sub { font-size: 10.5px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-stats {
+      position: relative; z-index: 1; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: flex-end; gap: 4px; min-width: 0;
+    }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .hud-stats { gap: 3px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .pill { padding: 2px 6px; }
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .btn-sm,
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .bgm-toggle,
+    html:not([data-fs="1"]):not([data-rot="1"]) .hud .th-lang-btn { padding: 2px 6px; }
+  }
+
   /* i18n: 언어 선택 UI (엔진이 주입) */
 </style>
 </head>
@@ -5550,6 +5645,8 @@
       </div>
     </div>
     <div class="hud-stats">
+      <!-- 재화·상태칩 묶음 (지도 오버레이와 중복되는 재화는 기본화면에서 숨긴다) -->
+      <div class="hud-pills">
       <span class="pill gold" id="goldPill" title="이번 판 군자금 (새 게임에서 초기화)">💰 군자금 160</span>
       <span class="pill food" id="foodPill">🌾 220</span>
       <span class="pill silver" id="silverPill" title="게임 보상으로 모으는 은화 (일반 상점)">🪙 0</span>
@@ -5560,10 +5657,14 @@
       <span class="pill ap" id="apPill">🚩 3/3</span>
       <span class="pill diff" id="diffPill" title="AI 난이도">난이도 🔵 보통</span>
       <span class="pill mode" id="modePill" title="대전 규칙 · 턴 제한">🔥 멸망전</span>
+      </div>
+      <!-- 유틸 버튼 묶음 : 세로에서는 제목 오른쪽 빈 공간으로 올린다 -->
+      <div class="hud-tools">
       <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="true" title="🎵 BGM 끄기"><span class="bgm-dot"></span><span class="bgm-label">🎵 BGM</span></button>
       <button class="btn-sm" id="lobbyBtn" title="모드 로비로 돌아가기">🏠 로비</button>
       <button class="btn-sm" id="fsBtn" title="가로 전체화면">⛶ 전체화면</button>
       <button class="btn-sm" id="newGameBtn">새 게임</button>
+      </div>
     </div>
   </header>
 
@@ -6705,7 +6806,7 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
     if (ts) hosts.push([ts, 'ts', null]);
     var mlh = document.querySelector('.ml-head');
     if (mlh) hosts.push([mlh, '', mlh.querySelector('.ml-stamp')]);
-    var hs = document.querySelector('.hud-stats');
+    var hs = document.querySelector('.hud-stats .hud-tools') || document.querySelector('.hud-stats');
     if (hs) hosts.push([hs, 'hud', document.getElementById('lobbyBtn')]);
     var arh = document.querySelector('.ar-head');
     if (arh) hosts.push([arh, '', null]);
@@ -14235,6 +14336,28 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
     p.style.display = hidden ? 'block' : 'none';
     document.getElementById('panelToggleLabel').textContent = hidden ? '접기 ▲' : '펼치기 ▼';
   });
+
+  // 세로 기본화면에는 '패널 접기' 바가 없다 → 접힌 채로 남지 않게 항상 펼침 유지
+  function isPortraitDefaultView() {
+    const de = document.documentElement;
+    if (de.getAttribute('data-fs') === '1' || de.getAttribute('data-rot') === '1') return false;
+    try {
+      if (window.matchMedia) return window.matchMedia('(orientation: portrait)').matches;
+    } catch (e) {}
+    return window.innerHeight >= window.innerWidth;
+  }
+  function ensurePanelOpenInPortrait() {
+    if (!isPortraitDefaultView()) return;
+    const p = document.getElementById('mainSidePanel');
+    if (p && p.style.display === 'none') {
+      p.style.display = 'block';
+      const lbl = document.getElementById('panelToggleLabel');
+      if (lbl) lbl.textContent = '접기 ▲';
+    }
+  }
+  ensurePanelOpenInPortrait();
+  window.addEventListener('resize', ensurePanelOpenInPortrait);
+  window.addEventListener('orientationchange', () => setTimeout(ensurePanelOpenInPortrait, 260));
 
   const vpEl = document.getElementById('mapViewport');
   // 소프트 회전(data-rot=1) 중에는 손가락 방향(화면 좌표)을 지도 좌표로 돌려준다
