@@ -113,12 +113,9 @@ if (!g.includes(marker)) {
     block += '            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")\n';
     block += '            keyAlias System.getenv("ANDROID_KEY_ALIAS")\n';
     block += '            keyPassword System.getenv("ANDROID_KEY_PASSWORD") ?: System.getenv("ANDROID_KEYSTORE_PASSWORD")\n';
-    block += '            enableV1Signing true\n';
     block += '            enableV2Signing true\n';
     block += '            enableV3Signing true\n';
     block += '        }\n    }\n';
-    block += '    buildTypes {\n        release {\n            signingConfig signingConfigs.release\n        }\n    }\n';
-    block += '    packagingOptions {\n        jniLibs {\n            useLegacyPackaging false\n        }\n    }\n';
     block += '    buildTypes {\n        release {\n            signingConfig signingConfigs.release\n        }\n    }\n';
   } else {
     block += '    buildTypes {\n        release {\n            // 업로드 키가 없으면 디버그 키로 서명한다(설치·테스트용)\n            signingConfig signingConfigs.debug\n        }\n    }\n';
