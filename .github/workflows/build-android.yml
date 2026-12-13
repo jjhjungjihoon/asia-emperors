@@ -108,6 +108,28 @@ jobs:
       - name: 📦 릴리스 AAB
         run: cd android && ./gradlew --no-daemon bundleRelease
 
+      # 🔐 signReleaseBundle(Gradle 내장 AAB 서명)이 일부 키스토어에서 NullPointerException 으로
+      #    죽는 알려진 문제가 있다 — bundletool 산출물을 jarsigner 로 직접 서명한다(Play 수용).
+      - name: 🔐 AAB 재서명 (jarsigner — Gradle 서명 실패 대비)
+        if: failure()
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          cd android
+          AAB=$(find app/build/outputs/bundle/release -name '*.aab' | head -1)
+          [ -n "$AAB" ] || { echo 'AAB 없음'; exit 1; }
+          UNSIGNED="${AAB%.aab}-unsigned.aab"
+          cp "$AAB" "$UNSIGNED"
+          jarsigner -keystore cheonha-upload.jks \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" \
+            -keypass "$ANDROID_KEY_PASSWORD" \
+            -sigalg SHA256withRSA -digestalg SHA-256 \
+            "$UNSIGNED" "$ANDROID_KEY_ALIAS"
+          mv "$UNSIGNED" "$AAB"
+          echo "✓ jarsigner 로 AAB 재서명 완료: $AAB"
+
       - name: 🔎 산출물 확인
         run: |
           echo "── APK ──"
