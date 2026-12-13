@@ -110,7 +110,6 @@ if (!g.includes(marker)) {
     //   · 스토어용 v1.0 AAB 는 v1 서명이 없어도 Play 가 받지만, 자체 설치/verify 를 위해 v1 도 켠다
     block += '    signingConfigs {\n        release {\n';
     block += '            storeFile file("' + ksPath.replace(/\\/g, '/') + '")\n';
-    block += '            storeType PKCS12\n';
     block += '            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")\n';
     block += '            keyAlias System.getenv("ANDROID_KEY_ALIAS")\n';
     block += '            keyPassword System.getenv("ANDROID_KEY_PASSWORD") ?: System.getenv("ANDROID_KEYSTORE_PASSWORD")\n';
