@@ -95,6 +95,15 @@ if (!g.includes(marker)) {
   if (haveKey) {
     const ksPath = path.join(android, 'cheonha-upload.jks');
     fs.writeFileSync(ksPath, Buffer.from(ksB64, 'base64'));
+    // 🔐 keystore 파일이 실제로 쓰였는지 확인한다 — 파일이 없으면 signReleaseBundle 이
+    //    NullPointerException 으로 죽는다 (원인 파악이 어려워지므로 여기서 즉시 실패)
+    const stat = fs.statSync(ksPath);
+    const head = fs.readFileSync(ksPath).slice(0, 4);
+    if (stat.size < 1024 || head.toString('binary') === 'PK\x03\x04') {
+      console.error('✗ 업로드 키스토어가 비정상입니다 (' + stat.size + ' bytes) — ANDROID_KEYSTORE_BASE64 를 확인하세요');
+      process.exit(1);
+    }
+    console.log('✓ 업로드 키스토어 복원 — android/cheonha-upload.jks (' + stat.size + ' bytes)');
     block += '    signingConfigs {\n        release {\n';
     block += '            storeFile file("' + ksPath.replace(/\\/g, '/') + '")\n';
     block += '            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")\n';
