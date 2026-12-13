@@ -104,12 +104,22 @@ if (!g.includes(marker)) {
       process.exit(1);
     }
     console.log('✓ 업로드 키스토어 복원 — android/cheonha-upload.jks (' + stat.size + ' bytes)');
+    // 🔐 :app:signReleaseBundle NullPointerException 방지
+    //   · signReleaseBundle(= AAB 서명)은 keyPassword 가 null 이면 죽는다 — 키 비밀번호도 반드시 env 로 넣는다
+    //   · v1(JAR) 서명이 꺼진 AGP 도 AAB 서명에 쓰는 ApkSigner 경로에서 keyAlias/keyPassword 를 요구한다
+    //   · 스토어용 v1.0 AAB 는 v1 서명이 없어도 Play 가 받지만, 자체 설치/verify 를 위해 v1 도 켠다
     block += '    signingConfigs {\n        release {\n';
     block += '            storeFile file("' + ksPath.replace(/\\/g, '/') + '")\n';
+    block += '            storeType PKCS12\n';
     block += '            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")\n';
     block += '            keyAlias System.getenv("ANDROID_KEY_ALIAS")\n';
     block += '            keyPassword System.getenv("ANDROID_KEY_PASSWORD") ?: System.getenv("ANDROID_KEYSTORE_PASSWORD")\n';
+    block += '            enableV1Signing true\n';
+    block += '            enableV2Signing true\n';
+    block += '            enableV3Signing true\n';
     block += '        }\n    }\n';
+    block += '    buildTypes {\n        release {\n            signingConfig signingConfigs.release\n        }\n    }\n';
+    block += '    packagingOptions {\n        jniLibs {\n            useLegacyPackaging false\n        }\n    }\n';
     block += '    buildTypes {\n        release {\n            signingConfig signingConfigs.release\n        }\n    }\n';
   } else {
     block += '    buildTypes {\n        release {\n            // 업로드 키가 없으면 디버그 키로 서명한다(설치·테스트용)\n            signingConfig signingConfigs.debug\n        }\n    }\n';
