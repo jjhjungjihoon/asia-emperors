@@ -111,8 +111,9 @@ if (!g.includes(marker)) {
     block += '    signingConfigs {\n        release {\n';
     block += '            storeFile file("' + ksPath.replace(/\\/g, '/') + '")\n';
     block += '            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")\n';
+    block += '            storeType "PKCS12"\n';
     block += '            keyAlias System.getenv("ANDROID_KEY_ALIAS")\n';
-    block += '            keyPassword System.getenv("ANDROID_KEY_PASSWORD") ?: System.getenv("ANDROID_KEYSTORE_PASSWORD")\n';
+    block += '            keyPassword System.getenv("ANDROID_KEYSTORE_PASSWORD")\n';
     block += '            enableV2Signing true\n';
     block += '            enableV3Signing true\n';
     block += '        }\n    }\n';
