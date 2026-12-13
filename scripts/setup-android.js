@@ -121,7 +121,7 @@ if (!g.includes(marker)) {
     // 🔐 AAB 서명은 CI 의 jarsigner 폴백이 맡는다(Gradle signReleaseBundle NPE 회피) —
     //    bundleRelease 는 unsigned AAB 를 남기고, APK(release) 는 여전히 업로드 키로 서명된다.
     //    signReleaseBundle 은 afterEvaluate 이후에 만들어지므로 tasks.whenTaskAdded 로 처리한다.
-    block += '    gradle.projectsEvaluated {\n        rootProject.subprojects { p ->\n            p.tasks.whenTaskAdded { t -> if (t.name == \"signReleaseBundle\") t.enabled = false }\n        }\n    }\n';
+    block += '    afterEvaluate {\n        tasks.matching { it.name == \"signReleaseBundle\" }.configureEach { it.enabled = false }\n    }\n';
   } else {
     block += '    buildTypes {\n        release {\n            // 업로드 키가 없으면 디버그 키로 서명한다(설치·테스트용)\n            signingConfig signingConfigs.debug\n        }\n    }\n';
   }
