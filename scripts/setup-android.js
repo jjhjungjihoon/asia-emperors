@@ -118,6 +118,10 @@ if (!g.includes(marker)) {
     block += '            enableV3Signing true\n';
     block += '        }\n    }\n';
     block += '    buildTypes {\n        release {\n            signingConfig signingConfigs.release\n        }\n    }\n';
+    // 🔐 AAB 서명은 CI 의 jarsigner 폴백이 맡는다(Gradle signReleaseBundle NPE 회피) —
+    //    bundleRelease 는 unsigned AAB 를 남기고, APK(release) 는 여전히 업로드 키로 서명된다.
+    block += '    tasks.register(\"disableSignReleaseBundle\") {\n        doFirst { println(\"AAB 서명은 jarsigner 폴백이 담당\") }\n    }\n';
+    block += '    tasks.named(\"signReleaseBundle\") { enabled = false }\n';
   } else {
     block += '    buildTypes {\n        release {\n            // 업로드 키가 없으면 디버그 키로 서명한다(설치·테스트용)\n            signingConfig signingConfigs.debug\n        }\n    }\n';
   }
