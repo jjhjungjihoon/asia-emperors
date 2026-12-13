@@ -122,7 +122,11 @@ jobs:
         run: |
           set -euo pipefail
           cd android
-          AAB=$(find app/build/outputs/bundle -name '*.aab' | head -1)
+          AAB=$(find app/build/outputs -name '*.aab' 2>/dev/null | head -1)
+          if [ -z "$AAB" ]; then
+            # Gradle 서명이 실패하면 최종 AAB 가 지워진다 → 중간 산출물(intermediary)을 찾는다
+            AAB=$(find app/build/intermediates -name '*.aab' 2>/dev/null | head -1)
+          fi
           [ -n "$AAB" ] || { echo '::error::AAB 산출물이 없습니다'; exit 1; }
           if unzip -l "$AAB" 'META-INF/*.(SF|RSA|DSA|EC)' 2>/dev/null | grep -q META-INF; then
             echo "✓ 이미 서명된 AAB — jarsigner 생략: $AAB"
