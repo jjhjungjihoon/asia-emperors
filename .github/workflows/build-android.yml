@@ -141,6 +141,10 @@ jobs:
             "$UNSIGNED" "$ANDROID_KEY_ALIAS"
           mv "$UNSIGNED" "$AAB"
           echo "✓ jarsigner 로 AAB 서명 완료: $AAB"
+          FINAL=app/build/outputs/bundle/release/app-release.aab
+          mkdir -p "$(dirname "$FINAL")"
+          cp "$AAB" "$FINAL"
+          echo "✓ 표준 산출 경로로 복사: $FINAL"
 
       - name: 🔎 산출물 확인
         run: |
@@ -160,6 +164,7 @@ jobs:
           retention-days: 30
 
       - name: ⬆️ AAB 업로드
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cheonha-release-aab
