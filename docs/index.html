@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>아시아 제왕전 공식 홈페이지</title>
-<meta name="description" content="아시아 제왕전 — 삼국지·조선·몽골 다섯 세력의 시대초월 턴제 거점 전략. 35명 영웅, 22개 거점, 일기토 아레나, 30턴 팀플레이. Reako.">
+<meta name="description" content="아시아 제왕전 — 삼국지·조선·몽골 다섯 세력의 시대초월 턴제 거점 전략. 35명 영웅, 22개 거점, AI 자동진행, 일기토 아레나, 30턴 팀플레이. Reako.">
 <meta name="theme-color" content="#08060a">
 <meta property="og:title" content="아시아 제왕전 (Asia Emperors)">
 <meta property="og:description" content="삼국지·조선·몽골 다섯 세력의 시대초월 턴제 거점 전략. 지금 무료로 플레이하세요.">
@@ -327,6 +327,7 @@ html[data-lang="en"] .title-sub{letter-spacing:.46em;color:#a98b52}
 .srow + .srow{margin-top:18px}
 .srow-tall{grid-template-columns:1fr 1fr;max-width:720px;margin:0 auto}
 .srow-wide{grid-template-columns:1fr 1fr}
+.srow-trio{grid-template-columns:repeat(3,1fr)}
 .shot{position:relative;margin:0;display:block}
 .shot-frame{position:relative;display:block;border:1px solid var(--line);border-radius:5px;overflow:hidden;
   background:#0b0807;cursor:zoom-in;
@@ -342,7 +343,7 @@ html[data-lang="en"] .title-sub{letter-spacing:.46em;color:#a98b52}
   color:var(--gold-b);font-size:12px;opacity:0;transform:scale(.85);transition:.3s}
 .shot:hover .zoom{opacity:1;transform:none}
 @media (max-width:820px){
-  .srow-tall,.srow-wide{grid-template-columns:1fr;max-width:none}
+  .srow-tall,.srow-wide,.srow-trio{grid-template-columns:1fr;max-width:none}
   .srow-wide .shot-frame img{aspect-ratio:16/7.4;object-fit:cover;object-position:center}
 }
 
@@ -662,6 +663,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
           <li data-en="Start with a 15-turn sprint, a 30-turn campaign, or total conquest with no limit.">15턴 단기전, 30턴 중기전, 멸망전 중에 골라 시작</li>
           <li data-en="Four AI levels: Easy, Normal, Hard, Extreme.">쉬움 · 보통 · 어려움 · 극한, 4단계 AI</li>
           <li data-en="Clear a game and earn gold by difficulty and rule set.">클리어하면 난이도와 규칙에 따라 금화 보상</li>
+          <li data-en="AI auto-play takes the turns for you — recruit, develop and march, then tap once to take back control.">AI 자동진행 — 징병·병력 지원·내정·증축·출진·공성까지 AI가 맡고, 터치 한 번에 수동 전환</li>
         </ul>
       </article>
       <article class="mode rv">
@@ -683,7 +685,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
         <ul>
           <li data-en="Ally with AI factions — and bring up to three of your own heroes into the fight.">AI 동맹과 손잡는 연합 대전, 내 영웅 최대 3명 출진</li>
           <li data-en="Peace shields for turns 1–3; enemy strength reads as ??? until a scout looks.">1~3턴 평화 실드, 적 병력은 ??? — 1명 정찰로 확인</li>
-          <li data-en="Share a six-digit room code and friends join the same board.">6자리 방 코드로 친구와 같은 판에 입장</li>
+          <li data-en="Send a six-digit room code over KakaoTalk and friends join the same board.">6자리 방 코드를 카카오톡으로 보내 친구와 같은 판에 입장</li>
         </ul>
       </article>
       <article class="mode rv">
@@ -726,11 +728,43 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
     <div class="sec-head rv">
       <p class="eyebrow"><span class="num">05</span> <span data-en="Screenshots">스크린샷</span></p>
       <h2 data-en="Real Gameplay">실제 플레이 화면</h2>
-      <p data-en="The 22-city map of East Asia, wall-to-wall siege battles, duels, and 30-turn team play.">22개 거점의 동아시아 지도, 성벽 공방전, 일기토, 30턴 팀플레이.</p>
+      <p data-en="AI auto-play, premium hero cards, battle sharing, the 22-city map of East Asia, wall-to-wall siege battles, duels and 30-turn team play.">AI 자동진행, 프리미엄 영웅 카드, 전적 공유, 22개 거점의 동아시아 지도, 성벽 공방전, 일기토, 30턴 팀플레이.</p>
     </div>
     <div class="shots" id="shots-grid">
-      <div class="srow srow-tall">
+      <div class="srow srow-trio">
         <figure class="shot rv" data-i="0">
+          <div class="shot-frame">
+            <img src="assets/shots/auto_mode.jpg" alt="AI 자동진행 중인 싱글 플레이 화면" loading="lazy" width="780" height="1688">
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </div>
+          <figcaption>
+            <b data-en="AI Auto-Play">AI 자동진행</b>
+            <span data-en="The AI recruits, develops and marches — tap once for manual control.">징병·내정·출진까지 AI가, 터치하면 수동 전환</span>
+          </figcaption>
+        </figure>
+        <figure class="shot rv" data-i="1">
+          <div class="shot-frame">
+            <img src="assets/shots/cashshop.jpg" alt="캐시샵 프리미엄 영웅 카드 화면" loading="lazy" width="780" height="1688">
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </div>
+          <figcaption>
+            <b data-en="Premium Hero Cards">프리미엄 영웅 카드</b>
+            <span data-en="Faction banner, gold frame, stats and skill on one card.">세력 깃발 · 금장 프레임 · 능력치와 스킬</span>
+          </figcaption>
+        </figure>
+        <figure class="shot rv" data-i="2">
+          <div class="shot-frame">
+            <img src="assets/shots/share.jpg" alt="승리 화면의 카카오톡 전적 공유 버튼" loading="lazy" width="780" height="1688">
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </div>
+          <figcaption>
+            <b data-en="Share Your Victory">전적 공유</b>
+            <span data-en="Send the win straight to KakaoTalk.">승리 화면에서 카카오톡으로 바로</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="srow srow-tall">
+        <figure class="shot rv" data-i="3">
           <div class="shot-frame">
             <img src="assets/shots/map.jpg" alt="동아시아 22개 거점 지도 화면" loading="lazy" width="780" height="1688">
             <span class="zoom" aria-hidden="true">⤢</span>
@@ -740,7 +774,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
             <span data-en="Pinch-zoom, drag and full screen on one illustrated map.">핀치 줌 · 드래그 · 전체화면 지원</span>
           </figcaption>
         </figure>
-        <figure class="shot rv" data-i="3">
+        <figure class="shot rv" data-i="4">
           <div class="shot-frame">
             <img src="assets/shots/team.jpg" alt="30턴 팀플레이 화면" loading="lazy" width="780" height="1688">
             <span class="zoom" aria-hidden="true">⤢</span>
@@ -752,7 +786,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
         </figure>
       </div>
       <div class="srow srow-wide">
-        <figure class="shot rv" data-i="1">
+        <figure class="shot rv" data-i="5">
           <div class="shot-frame">
             <img src="assets/shots/battle.jpg" alt="성벽 공방전 화면" loading="lazy" width="1400" height="647">
             <span class="zoom" aria-hidden="true">⤢</span>
@@ -762,7 +796,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
             <span data-en="Walls Lv.1 to Lv.3, one turn at a time.">성벽 Lv.1~3, 한 턴씩 밀고 밀리는 공방</span>
           </figcaption>
         </figure>
-        <figure class="shot rv" data-i="2">
+        <figure class="shot rv" data-i="6">
           <div class="shot-frame">
             <img src="assets/shots/duel.jpg" alt="일기토 화면" loading="lazy" width="1400" height="647">
             <span class="zoom" aria-hidden="true">⤢</span>
@@ -810,6 +844,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
             <span class="chip"><span class="k">OS</span> Android</span>
             <span class="chip"><span class="k">TYPE</span> APK · <span data-en="debug build">디버그 빌드</span></span>
             <span class="chip"><span class="k">PRICE</span> <span data-en="Free">무료</span></span>
+            <span class="chip"><span class="k">UPDATE</span> 2026.12.14</span>
           </div>
           <p class="note" data-en="An APK is installed directly, so your device may ask you to allow installs from unknown sources. The Google Play release is in preparation.">APK는 직접 설치하는 파일이라 기기에서 '출처를 알 수 없는 앱' 설치 허용을 물어볼 수 있습니다. Google Play 정식 출시도 준비하고 있습니다.</p>
         </div>
@@ -1106,6 +1141,9 @@ var HEROES = [
 ];
 var TIER = {s:{ko:'희귀급',en:'Rare'}, a:{ko:'영웅급',en:'Hero'}, b:{ko:'부관급',en:'Officer'}};
 var SHOTS = [
+  {src:'assets/shots/auto_mode.jpg', ko:'AI 자동진행', en:'AI Auto-Play'},
+  {src:'assets/shots/cashshop.jpg', ko:'프리미엄 영웅 카드', en:'Premium Hero Cards'},
+  {src:'assets/shots/share.jpg', ko:'승리 전적 공유', en:'Share Your Victory'},
   {src:'assets/shots/map.jpg', ko:'22개 거점, 동아시아 지도', en:'22 Strongholds of East Asia'},
   {src:'assets/shots/battle.jpg', ko:'턴제 성벽 공방전', en:'Turn-Based Siege'},
   {src:'assets/shots/duel.jpg', ko:'3~5합 3선승 일기토', en:'Best-of-Three Duels'},
@@ -1117,6 +1155,25 @@ var SHOTS = [
    badge: 'update' | 'notice' | 'event' */
 var NOTICE_KIND = {update:{ko:'업데이트',en:'UPDATE'}, notice:{ko:'공지',en:'NOTICE'}, event:{ko:'이벤트',en:'EVENT'}};
 var NOTICES = [
+ {
+  id:'v1214', badge:'update', date:'2026.12.14',
+  ko:{ title:'12월 14일 업데이트 — 싱글 AI 자동진행 · 캐시샵 프리미엄 카드 · 카톡 친구 초대·전적 공유',
+       summary:'혼자 할 때 손이 덜 가도록 AI가 턴을 대신 굴려 줍니다. 캐시샵 영웅 카드는 한 장의 카드답게 다시 그렸고, 친구 초대와 승리 전적 공유는 카카오톡으로 바로 보냅니다.',
+       items:[
+         '<b>싱글 AI 자동진행</b> — 플레이 중 언제든 자동진행을 켜고 끌 수 있습니다. 징병 · 병력 지원 · 내정 · 증축 · 출진 · 공성·수비 · 포로 처우까지 AI가 맡아 굴리고, 화면을 한 번 누르면 그 자리에서 수동으로 돌아옵니다.',
+         '<b>캐시샵 프리미엄 영웅 카드</b> — 세력별로 휘날리는 깃발과 한자 워터마크, 금장 프레임, 등급·세력 배지, 능력치와 고유 스킬 패널을 한 장에 담았습니다.',
+         '<b>카카오톡 친구 초대 · 전적 공유</b> — 타이틀 화면에서 친구 초대, 30턴 팀플레이에서는 6자리 방 코드 초대, 승리 화면에서는 전적 카드 공유. 카카오톡이 없으면 공유 시트나 복사로 대신합니다.',
+         '<b>승리 화면 · 모바일 UI 개선</b> — 금화 보상 배지 글자가 잘리던 문제를 고쳤습니다. 세로 화면은 스크롤 없이 한 번에, 가로 화면은 2열로 나눠 버튼이 손끝에 닿습니다.'
+       ]},
+  en:{ title:'December 14 update — single-player AI auto-play, premium hero cards, KakaoTalk invites and battle sharing',
+       summary:'An AI now rolls the turns for you in single play. The cash shop hero card was redrawn as a proper card, and friend invites and victory sharing go straight to KakaoTalk.',
+       items:[
+         '<b>Single-player AI auto-play</b> — switch auto-play on or off at any moment. The AI handles recruitment, reinforcements, development, upgrades, marches, siege and defence, and prisoner policy; tap once and you are back in manual control.',
+         '<b>Premium hero cards in the cash shop</b> — a faction banner, hanja watermark, gold frame, grade and faction badges, and a stats and skill panel, all on one card.',
+         '<b>KakaoTalk invites and battle sharing</b> — invite friends from the title screen, send a six-digit room code in 30-turn team play, and share your victory card from the win screen. Without KakaoTalk it falls back to the share sheet or copy.',
+         '<b>Victory screen and mobile UI</b> — the gold reward badge no longer clips. Portrait fits without scrolling; landscape lays out in two columns with the buttons within reach.'
+       ]}
+ },
  {
   id:'v100', badge:'update', date:'2026.12.11',
   ko:{ title:'v1.0.0 패치노트 — 연합전 내 영웅 출진 · BGM 백그라운드 정지 · 재야 영웅 상향',
