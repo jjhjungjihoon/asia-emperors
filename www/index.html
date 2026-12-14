@@ -3404,6 +3404,8 @@
       linear-gradient(180deg, #14100a 0%, #0c0805 55%, #070403 100%);
   }
   .victory-backdrop.open { display: grid; }
+  /* 피클 앱 상단 버튼줄(햄버거·⋯)이 화면 위를 덮어도 제목이 가려지지 않게 살짝 아래로 */
+  html:not([data-rot="1"]) .victory-backdrop { padding-top: min(26px, 2.2vh); }
   .victory-backdrop[data-kind="lose"] {
     background-color: #080505;
     background-image:
@@ -3442,9 +3444,11 @@
   }
   .victory-overlay, .defeat-overlay {
     position: relative; z-index: 2; width: min(100%, 430px); max-height: 100dvh; overflow-y: auto;
-    display: none; flex-direction: column; align-items: center; gap: 7px; text-align: center;
-    padding: calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));
+    display: none; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+    padding: calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
   }
+  /* 보상 배지·버튼은 절대 눌리지 않게: flex 축소 금지(넘치면 모달이 스크롤) */
+  .victory-overlay > *, .defeat-overlay > * { flex: 0 0 auto; }
   .victory-backdrop.open[data-kind="win"] .victory-overlay { display: flex; animation: vcRise 0.4s cubic-bezier(.2, .9, .3, 1.15); }
   .victory-backdrop.open[data-kind="lose"] .defeat-overlay { display: flex; animation: vcRise 0.38s ease; }
   @keyframes vcRise { from { opacity: 0; transform: translateY(28px) scale(0.94); } to { opacity: 1; transform: none; } }
@@ -3456,8 +3460,8 @@
     transform: rotate(7deg); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
   }
   .vc-emblem {
-    width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
-    font-size: 42px; line-height: 1;
+    width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 34px; line-height: 1; flex: 0 0 auto;
     background: radial-gradient(circle at 50% 32%, #fff6cf 0%, #f0c274 34%, #b3761f 72%, #6a4210 100%);
     border: 3px solid #ffe6a7;
     box-shadow: 0 0 0 4px rgba(120, 78, 20, 0.55), 0 0 30px rgba(255, 200, 90, 0.6), inset 0 -6px 14px rgba(90, 50, 0, 0.45);
@@ -3486,14 +3490,14 @@
     filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.7)); font-size: clamp(24px, 7.4vw, 32px);
   }
   .vc-sub { font-size: 12px; font-weight: 700; line-height: 1.5; color: #cbb189; max-width: 322px; word-break: keep-all; }
-  .vc-hero-wrap { position: relative; width: 128px; height: 128px; margin: 1px 0 0; display: grid; place-items: center; }
+  .vc-hero-wrap { position: relative; width: 106px; height: 106px; margin: 1px 0 0; display: grid; place-items: center; flex: 0 0 auto; }
   .vc-hero-aura {
     position: absolute; inset: -20px; border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle, rgba(255, 218, 128, 0.55) 0%, rgba(255, 176, 56, 0.18) 46%, rgba(0, 0, 0, 0) 72%);
     animation: vcGlowPulse 2.8s ease-in-out infinite;
   }
   .vc-hero {
-    position: relative; height: 126px; width: auto; max-width: 132px; object-fit: contain;
+    position: relative; height: 104px; width: auto; max-width: 110px; object-fit: contain;
     border-radius: 18px; border: 2px solid #d9a94e; background: #f7f1e0;
     filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.72));
     box-shadow: 0 0 0 3px rgba(58, 38, 12, 0.75), 0 0 28px rgba(255, 200, 100, 0.4),
@@ -3508,10 +3512,10 @@
     background: linear-gradient(180deg, #ffe8ae, #d7a84e); border: 1px solid #8a5f22;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
   }
-  .vc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; margin-top: 4px; }
+  .vc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; margin-top: 2px; }
   .vc-stat {
     background: rgba(38, 26, 15, 0.74); border: 1px solid rgba(160, 120, 60, 0.55); border-radius: 10px;
-    padding: 7px 9px; text-align: left; min-width: 0;
+    padding: 6px 9px; text-align: left; min-width: 0;
   }
   .vc-stat span { display: block; font-size: 9px; font-weight: 900; letter-spacing: 0.7px; color: #b6976a; }
   .vc-stat b {
@@ -3519,8 +3523,10 @@
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .vc-reward {
-    position: relative; overflow: hidden; width: 100%; margin-top: 5px;
-    border: 2px solid #ffcf72; border-radius: 13px; padding: 10px 12px;
+    position: relative; overflow: hidden; width: 100%; margin-top: 4px;
+    flex: 0 0 auto; height: auto; min-height: 58px;
+    display: flex; flex-direction: column; justify-content: center;
+    border: 2px solid #ffcf72; border-radius: 13px; padding: 8px 12px; line-height: 1.35;
     background: linear-gradient(180deg, #5a3d0e, #2c1c07);
     box-shadow: 0 0 0 3px rgba(90, 60, 15, 0.5), 0 0 22px rgba(255, 190, 80, 0.3), inset 0 1px 0 rgba(255, 235, 180, 0.28);
     animation: vcRewardGlow 2.4s ease-in-out infinite;
@@ -3536,15 +3542,16 @@
   }
   @keyframes vcShine { 0% { left: -60%; } 55%, 100% { left: 135%; } }
   .vc-reward-main {
-    position: relative; font-family: 'Jua', sans-serif; font-size: 19px; color: #fff2cd;
+    position: relative; font-family: 'Jua', sans-serif; font-size: 19px; line-height: 1.25; color: #fff2cd;
     text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 200, 90, 0.55);
   }
-  .vc-reward-sub { position: relative; font-size: 10.5px; font-weight: 700; color: #e6c48b; margin-top: 3px; }
-  .vc-actions { display: flex; flex-direction: column; gap: 7px; width: 100%; margin-top: 9px; }
+  .vc-reward-sub { position: relative; font-size: 10.5px; line-height: 1.4; font-weight: 700; color: #e6c48b; margin-top: 3px; }
+  .vc-actions { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 5px; flex: 0 0 auto; }
   .vc-btn {
-    width: 100%; padding: 11px; border-radius: 12px; border: 1.5px solid #8a6a37;
+    width: 100%; min-height: 44px; padding: 9px 10px; border-radius: 12px; border: 1.5px solid #8a6a37;
     background: linear-gradient(180deg, #3a2918, #241a11); color: #ffe9c4;
-    font-family: 'Jua', sans-serif; font-size: 15px; cursor: pointer;
+    font-family: 'Jua', sans-serif; font-size: 14.5px; line-height: 1.2; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
   }
   .vc-btn:active { transform: translateY(1px); }
   .vc-btn.primary {
@@ -3596,10 +3603,51 @@
   html[data-rot="1"] .victory-overlay, html[data-rot="1"] .defeat-overlay { max-height: 100vw; padding: 10px 16px; }
   html[data-rot="1"] .vc-hero-wrap { width: 96px; height: 96px; }
   html[data-rot="1"] .vc-hero { height: 96px; }
-  @media (max-height: 700px) {
-    .vc-emblem { width: 68px; height: 68px; font-size: 34px; }
-    .vc-hero-wrap { width: 100px; height: 100px; }
-    .vc-hero { height: 100px; }
+  @media (max-height: 780px) {
+    .vc-emblem { width: 58px; height: 58px; font-size: 29px; }
+    .vc-hero-wrap { width: 92px; height: 92px; }
+    .vc-hero { height: 90px; max-width: 96px; }
+  }
+  @media (max-height: 660px) {
+    .vc-emblem { width: 52px; height: 52px; font-size: 26px; }
+    .vc-hero-wrap { width: 80px; height: 80px; }
+    .vc-hero { height: 78px; max-width: 84px; }
+    .vc-reward { min-height: 54px; padding: 7px 10px; }
+  }
+
+  /* ── 실제 가로 화면(844×390 등) : 승리 모달 2열로 세로 스크롤 없이 한눈에 ── */
+  @media (orientation: landscape) and (max-height: 620px) {
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] .victory-overlay {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+      grid-template-rows: auto auto auto auto auto auto;
+      align-content: center; justify-items: center;
+      column-gap: 16px; row-gap: 0; gap: 0 16px;
+      width: min(100%, 780px);
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+    }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] .victory-overlay > * { justify-self: center; }
+    /* 天下統一 인장은 오른쪽 위 통계 카드를 가리지 않게 왼쪽 위 빈 공간으로 */
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] #vcStamp {
+      right: auto; left: 14px; top: 10px; font-size: 11px; padding: 4px 6px; letter-spacing: 1px;
+    }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] #vcKicker { grid-column: 1; grid-row: 1; align-self: end; }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] #vcEmblem { grid-column: 1; grid-row: 2; width: 54px; height: 54px; font-size: 27px; }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] #vcTitle { grid-column: 1; grid-row: 3; font-size: clamp(22px, 4.4vw, 30px); }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] #vcSub { grid-column: 1; grid-row: 4; font-size: 11px; max-width: 340px; }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] .vc-hero-wrap { grid-column: 1; grid-row: 5; width: 84px; height: 84px; }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] .vc-hero { height: 82px; max-width: 88px; }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] #vcHeroPlate { grid-column: 1; grid-row: 6; align-self: start; }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] #vcStats { grid-column: 2; grid-row: 1 / span 2; justify-self: stretch; width: 100%; margin-top: 0; align-self: center; }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] #vcReward { grid-column: 2; grid-row: 3 / span 2; justify-self: stretch; width: 100%; margin-top: 4px; align-self: center; }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="win"] .vc-actions {
+      grid-column: 2; grid-row: 5 / span 2; justify-self: stretch; width: 100%; margin-top: 4px; align-self: center;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    }
+    /* 패배 모달도 가로에서 눌리지 않게 */
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="lose"] .defeat-overlay { gap: 4px; padding-top: 8px; }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="lose"] #dfEmblem { width: 54px; height: 54px; font-size: 27px; }
+    html:not([data-rot="1"]) .victory-backdrop.open[data-kind="lose"] .defeat-overlay #dfTitle { font-size: 24px; }
   }
 
   /* ══════════════════════════════════════════════════════════════
