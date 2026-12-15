@@ -118,6 +118,44 @@ window.CHEONHA_SUPABASE_CONFIG = window.CHEONHA_SUPABASE_CONFIG || { url: '', an
 
 ---
 
+## 3-1. 🔐 Google 로그인 (게스트 데이터 이어받기)
+
+게임 로그인 창의 **Google로 계속하기** 로 구글 계정에 게임 진행(금화·은화·영구 소장 영웅)을 저장한다.
+처음 로그인할 때 기기에 있던 게스트 데이터를 계정으로 올린다(체크박스로 끌 수 있음).
+
+| 항목 | 값 |
+|---|---|
+| Google Cloud 프로젝트 | `asia-emperors` |
+| OAuth 클라이언트(웹) | `1051332428613-q4inr57q6m0ljo5u3kuu5ivs5p7pjse3.apps.googleusercontent.com` |
+| 승인된 리디렉션 URI | `https://lrqffpnogeqozhypqfzk.supabase.co/auth/v1/callback` |
+| 승인된 JS 원본 | `https://lrqffpnogeqozhypqfzk.supabase.co`, `https://jjhjungjihoon.github.io` |
+| 클라이언트 보안 비밀번호 | Google Cloud 콘솔에서만 확인 (저장소·코드에 넣지 않음) → Supabase Auth → Providers → Google 에 입력 |
+
+### 흐름
+
+- **웹** : `…/auth/v1/authorize?provider=google&redirect_to=<현재 페이지>` 로 이동 → 돌아온 주소의
+  `#access_token` 을 읽어 `cheonha_rpc_google_login` RPC 호출 → 게임 세션 토큰 발급.
+- **APK** : 구글은 WebView 안의 OAuth 를 막는다(`disallowed_useragent`) → `@capacitor/browser`(크롬 커스텀탭)로
+  열고 `redirect_to=com.reako.cheonha://auth-callback` 으로 돌아온다. `@capacitor/app` 의 `appUrlOpen` 이
+  딥링크를 받아 커스텀탭을 닫고 같은 RPC 를 호출한다. 딥링크 intent-filter 는
+  `scripts/setup-android.js` 가 `AndroidManifest.xml` 에 넣는다(빌드 때마다 새로 생성되는 android/ 라서).
+
+### DB
+
+- `public.users.google_sub` = Supabase `auth.users.id`. 구글 계정 1개 = 게임 계정 1개.
+- `public.cheonha_rpc_google_login(p_initial_meta jsonb)` — `auth.uid()` 로 구글 사용자를 확인하고,
+  계정을 찾거나 만들고(신규면 `p_initial_meta` 로 게스트 데이터 이어받기) `public.sessions` 토큰을 발급.
+  이미 있는데 아직 서버 진행이 없는 계정이면 `p_initial_meta` 를 한 번 받아 준다.
+- 적용: `supabase/schema.sql` 전체(신규) 또는 `supabase/google_auth.sql` 만(기존 DB).
+
+### Supabase 설정
+
+1. **Authentication → Providers → Google** 사용 설정 + Client ID / Secret 저장
+2. **Authentication → URL Configuration**
+   - Site URL : `https://jjhjungjihoon.github.io/asia-emperors/`
+   - Redirect URLs : `https://jjhjungjihoon.github.io/asia-emperors/**`, `com.reako.cheonha://auth-callback`,
+     `https://localhost/**`, `http://localhost/**`
+
 ## 4. 게임을 새로 올릴 때
 
 이 저장소에 `mini-apps/three-kingdoms` 가 함께 있으면 `scripts/sync-www.sh` 가 자동으로 최신 빌드를 복사합니다.

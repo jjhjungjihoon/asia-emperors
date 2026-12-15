@@ -135,3 +135,35 @@ console.log('✓ app/build.gradle — versionCode', versionCode, '· versionName
 if (!g.includes('com.reako.cheonha')) {
   console.warn('! applicationId 가 com.reako.cheonha 가 아닙니다 — capacitor.config.json 의 appId 를 확인하세요');
 }
+
+// ── 6) 🔐 구글 로그인 딥링크 (com.reako.cheonha://auth-callback) ─────────
+//   구글은 WebView 안의 OAuth 를 막는다(disallowed_useragent) → 크롬 커스텀탭
+//   (@capacitor/browser)으로 인증하고, 이 스킴으로 앱이 다시 열린다.
+//   AndroidManifest 의 MainActivity 에 intent-filter 를 넣어 준다.
+const manifestPath = path.join(android, 'app', 'src', 'main', 'AndroidManifest.xml');
+if (fs.existsSync(manifestPath)) {
+  let mf = fs.readFileSync(manifestPath, 'utf8');
+  const scheme = 'com.reako.cheonha';
+  const bit = 'android:scheme="' + scheme + '" android:host="auth-callback"';
+  if (!mf.includes(bit)) {
+    const filter = '\n            <intent-filter android:autoVerify="false">\n' +
+      '                <action android:name="android.intent.action.VIEW" />\n' +
+      '                <category android:name="android.intent.category.DEFAULT" />\n' +
+      '                <category android:name="android.intent.category.BROWSABLE" />\n' +
+      '                <data ' + bit + ' />\n' +
+      '            </intent-filter>';
+    // MainActivity 의 </activity> 바로 앞에 넣는다 (LAUNCHER 필터 뒤)
+    const actClose = mf.indexOf('</activity>');
+    if (actClose > 0) {
+      mf = mf.slice(0, actClose) + filter + '\n        ' + mf.slice(actClose);
+      fs.writeFileSync(manifestPath, mf);
+      console.log('✓ AndroidManifest — 딥링크 추가 ' + scheme + '://auth-callback');
+    } else {
+      console.warn('! AndroidManifest 에서 </activity> 를 찾지 못했습니다 — 딥링크를 넣지 못했습니다');
+    }
+  } else {
+    console.log('✓ AndroidManifest — 딥링크 이미 있음 ' + scheme + '://auth-callback');
+  }
+} else {
+  console.warn('! AndroidManifest.xml 이 없습니다 — 구글 로그인 딥링크를 넣지 못했습니다');
+}
