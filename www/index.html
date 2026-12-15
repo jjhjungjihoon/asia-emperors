@@ -20897,7 +20897,7 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
     var body = {};
     var carry = null;
     try { carry = authLsGet(GOOGLE_AUTH.carryKey); } catch (e) { carry = null; }
-    fromDevice: if ((carry === null || carry === '1') && meta) {
+    if ((carry === null || carry === '1') && meta) {
       try { body.p_initial_meta = JSON.parse(JSON.stringify(meta)); } catch (e) {}
     }
     setAuthBusy(true);
