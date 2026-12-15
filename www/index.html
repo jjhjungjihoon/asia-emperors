@@ -518,8 +518,9 @@
     display: none; place-items: center; padding: 16px; z-index: 50;
   }
   .modal-backdrop.open { display: grid; }
-  /* 로비(모드 로비 z-index 300) 위로 영웅 상세 카드가 떠야 한다 */
-  .modal-backdrop.from-lobby.open { z-index: 420; }
+  /* 로비(모드 로비 z-index 300) 위로 영웅 상세 카드가 떠야 한다
+     + 🏅 캐시샵(z 13100 · 소프트회전 13200) 안에서 '📜 상세'를 눌러도 가려지지 않게 그 위로 올린다 (확인 시트 13500 아래) */
+  .modal-backdrop.from-lobby.open { z-index: 13300; }
   .modal {
     width: 100%; max-width: 400px; background: var(--bg-panel);
     border: 2px solid var(--line-strong); border-radius: 20px; padding: 18px;
@@ -3090,9 +3091,11 @@
   .gacha-note { margin-top: 6px; font-size: 9px; font-weight: 700; color: #a08a66; line-height: 1.45; }
   .gacha-note b { color: #ffe0a0; }
 
-  /* 🎉 뽑기 개봉 연출 */
+  /* 🎉 뽑기 개봉 연출
+     ⚠️ 캐시샵(z 13100 · 소프트회전 13200)·영웅 상세(13300)보다 위, 확인 시트(13500)보다 아래.
+        예전 z-index 300 은 캐시샵 뒤로 깔려 "금화만 차감되고 보상창이 안 뜨던" 원인이었다. */
   .gacha-backdrop {
-    position: fixed; inset: 0; z-index: 300; display: none;
+    position: fixed; inset: 0; z-index: 13300; display: none;
     align-items: center; justify-content: center; padding: 18px;
     background: radial-gradient(120% 90% at 50% 30%, rgba(60,36,8,.72), rgba(8,5,2,.92));
     -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
@@ -3138,6 +3141,21 @@
     border: 1px solid #ffe6ab; background: linear-gradient(180deg, #ffe9b4, #f2c368 55%, #cf9a36);
   }
   .gacha-rv-ok:active { transform: translateY(1px); }
+
+  /* 🔄 가로·소프트 회전 : 캐시샵과 같은 방향으로 눕혀서 보상창·확인 시트가 똑바로 보이게 */
+  html[data-rot="1"] .gacha-backdrop {
+    inset: auto; top: 0; left: 0;
+    width: 100vh; width: 100dvh; height: 100vw;
+    transform: rotate(90deg) translateY(-100%); transform-origin: top left;
+    padding: 10px 16px;
+  }
+  html[data-rot="1"] .gacha-sheet { max-width: min(92%, 560px); max-height: 92vw; padding: 12px 14px; }
+  html[data-rot="1"] .gacha-chest-stage { max-width: min(72vw, 300px); }
+  html[data-rot="1"] .th-ask-backdrop {
+    inset: auto; top: 0; left: 0;
+    width: 100vh; width: 100dvh; height: 100vw;
+    transform: rotate(90deg) translateY(-100%); transform-origin: top left;
+  }
 
   /* 🎁 뽑기 상자 1단계(흔들림) → 2단계(짠! 폭발) → 카드 공개 */
   .gacha-backdrop { overflow: hidden; }
@@ -17855,6 +17873,19 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
   function gachaMoney() {
     return meta ? lobbyGoldCoins() : 0;
   }
+  // 💰 캐시샵 안에서 뽑은 직후 : 머리 잔액(🏅·💎)과 1회/5연속 버튼 잠금을 바로 맞춘다 (스크롤 위치 유지)
+  function refreshCashShopMoney() {
+    try {
+      if (typeof cashShopOpen !== 'function' || !cashShopOpen()) return;
+      const bal = document.getElementById('csBal');
+      if (bal) bal.textContent = `🏅 ${fmtNum(lobbyGoldCoins())} · 💎 ${fmtNum(permStones())}`;
+      if (cashShopTab !== 'chest') return;
+      const body = document.getElementById('csBody');
+      const top = body ? body.scrollTop : 0;
+      renderCashShop();
+      if (body) { try { body.scrollTop = top; } catch (e) {} }
+    } catch (e) {}
+  }
   // 🎁 뽑기 실행 — cost 차감 후 결과 배열 반환 (부족하면 null)
   function drawGacha(count, rng, boxKey, scope) {
     if (!meta) meta = createMeta();
@@ -17881,6 +17912,7 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
     meta.updatedAt = Date.now();
     saveMeta();                                       // east_asia_meta_v1 즉시 저장
     if (state && lobbyHasRun) { try { saveState(); } catch (e) {} }
+    try { refreshCashShopMoney(); } catch (e) {}     // 🏅 캐시샵 잔액·버튼을 뽑는 순간 맞춘다
     const summary = out.map(r => r.kind === 'gold' ? `🏅${r.amount}` : `${r.heroName}`).join(' · ');
     if (state && lobbyHasRun) { try { addLog('good', `🎁 뽑기 ${n}회 (🏅 ${fmtNum(cost)}) → ${summary}`); } catch (e) {} }
     try { syncFsHud(); } catch (e) {}
@@ -17935,6 +17967,15 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
     try { renderShopTab(); } catch (e) {}
     const sheet = document.getElementById('lobbyHeroesBackdrop');
     if (sheet && sheet.classList.contains('open')) { try { renderLobbyHeroes(); } catch (e) {} }
+    // 🏅 캐시샵 안에서도 고른 상자가 바로 바뀌어 보이게 (예저엔 상자 칩을 눌러도 '전체'로 남아 있었다)
+    try {
+      if (typeof cashShopOpen === 'function' && cashShopOpen()) {
+        const body = document.getElementById('csBody');
+        const top = body ? body.scrollTop : 0;
+        renderCashShop();
+        if (body) { try { body.scrollTop = top; } catch (e) {} }
+      }
+    } catch (e) {}
     return gachaBoxKey;
   }
   function wireGachaButtons(root) {
@@ -18031,6 +18072,7 @@ window.__TH_I18N_DATA__ = {"en":{"재야 랜덤 상자":"Free-warrior chest","·
     try { renderShopTab(); } catch (e) {}
     try { syncFsHud(); } catch (e) {}
     try { renderLobby(); } catch (e) {}              // 🏅 개봉 연출 뒤에도 로비 금화 갱신 (M1)
+    try { refreshCashShopMoney(); } catch (e) {}     // 캐시샵 안 뽑기 : 보상창 닫으면 잔액이 맞아 있게
     return true;
   }
   // 연출 없이 곧바로 결과를 연다 (기존 동작 · 테스트/폴백용)
