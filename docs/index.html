@@ -844,7 +844,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
             <span class="chip"><span class="k">OS</span> Android</span>
             <span class="chip"><span class="k">TYPE</span> APK · <span data-en="debug build">디버그 빌드</span></span>
             <span class="chip"><span class="k">PRICE</span> <span data-en="Free">무료</span></span>
-            <span class="chip"><span class="k">UPDATE</span> 2026.12.14</span>
+            <span class="chip"><span class="k">UPDATE</span> 2026.12.15</span>
           </div>
           <p class="note" data-en="An APK is installed directly, so your device may ask you to allow installs from unknown sources. The Google Play release is in preparation.">APK는 직접 설치하는 파일이라 기기에서 '출처를 알 수 없는 앱' 설치 허용을 물어볼 수 있습니다. Google Play 정식 출시도 준비하고 있습니다.</p>
         </div>
@@ -956,12 +956,13 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
     <button class="ov-x" data-close aria-label="닫기" data-en-aria="Close">✕</button>
     <div id="pvKo">
       <h2 id="pvTitle">개인정보처리방침</h2>
-      <p class="pv-meta">시행일 2026년 12월 11일 · 최종 개정 2026년 12월 11일<br>앱 ID <b>com.reako.cheonha</b> · 개발자 <b>Reako</b></p>
+      <p class="pv-meta">시행일 2026년 12월 11일 · 최종 개정 2026년 12월 15일<br>앱 ID <b>com.reako.cheonha</b> · 개발자 <b>Reako</b></p>
       <div class="box"><p><b>아시아 제왕전</b>은 실제 광고·분석 SDK를 쓰지 않고, 위치·연락처·사진에 접근하지 않습니다. 로그인하지 않으면 모든 진행이 기기 안에만 저장되며 서버로 보내지 않습니다.</p></div>
       <h3>1. 수집하는 정보</h3>
       <ul>
         <li><b>로그인 없이 플레이(기본)</b> — 게임 진행과 설정은 기기 저장소에만 남고 서버로 전송되지 않습니다. 앱을 지우면 함께 사라집니다.</li>
         <li><b>계정으로 로그인했을 때(선택)</b> — 아이디, 비밀번호(복원 불가능한 해시), 닉네임, 게임 진행 데이터, 작성한 채팅, 팀플레이 방 정보, 접속 시각.</li>
+        <li><b>Google 로그인을 쓸 때(선택)</b> — Google이 제공하는 이메일 주소와 이름을 계정 식별용으로만 받아 저장합니다. Google 비밀번호는 받지 않습니다.</li>
         <li><b>수집하지 않는 정보</b> — 위치, 연락처, 사진·파일, 마이크·카메라, 광고 식별자, 주소록, 통화 기록.</li>
       </ul>
       <h3>2. 이용 목적</h3>
@@ -995,12 +996,13 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
     </div>
     <div id="pvEn" hidden>
       <h2>Privacy Policy</h2>
-      <p class="pv-meta">Effective 11 December 2026 · Last updated 11 December 2026<br>App ID <b>com.reako.cheonha</b> · Developer <b>Reako</b></p>
+      <p class="pv-meta">Effective 11 December 2026 · Last updated 15 December 2026<br>App ID <b>com.reako.cheonha</b> · Developer <b>Reako</b></p>
       <div class="box"><p><b>Asia Emperors</b> uses no real ad or analytics SDK and does not access your location, contacts or photos. Play without signing in and everything stays on your device.</p></div>
       <h3>1. What we collect</h3>
       <ul>
         <li><b>Playing without signing in (default)</b> — progress and settings stay in your device storage and are never sent to a server. Deleting the app deletes them.</li>
         <li><b>Signing in (optional)</b> — username, password (stored only as an irreversible hash), nickname, game progress, chat messages you write, team-room data and session timestamps.</li>
+        <li><b>Signing in with Google (optional)</b> — we receive the email address and name Google shares and use them only to identify your account. We never receive your Google password.</li>
         <li><b>We never collect</b> location, contacts, photos, files, microphone, camera, advertising identifiers or call logs.</li>
       </ul>
       <h3>2. Why we use it</h3>
@@ -1155,6 +1157,25 @@ var SHOTS = [
    badge: 'update' | 'notice' | 'event' */
 var NOTICE_KIND = {update:{ko:'업데이트',en:'UPDATE'}, notice:{ko:'공지',en:'NOTICE'}, event:{ko:'이벤트',en:'EVENT'}};
 var NOTICES = [
+ {
+  id:'v1215', badge:'update', date:'2026.12.15',
+  ko:{ title:'12월 15일 업데이트 — 구글 로그인 · 게스트 이어받기 · 캐시샵 상자 뽑기 화면 수정',
+       summary:'구글 계정으로 로그인하면 기기를 바꿔도 같은 계정으로 이어서 플레이합니다. 처음 로그인할 때 이 기기에서 모은 금화와 영구 소장 영웅을 그대로 넘겨받고, 캐시샵 상자 뽑기의 보상창과 상자 고르기를 고쳤습니다.',
+       items:[
+         '<b>구글 로그인</b> — 타이틀 로그인 창의 <b>Google로 계속하기</b>를 누르면 구글 계정으로 바로 시작합니다. 계정 하나로 여러 기기에서 같은 진행을 이어 갑니다.',
+         '<b>게스트 이어받기</b> — 로그인하기 전에 이 기기에서 모은 금화·은화와 영구 소장 영웅을 첫 로그인 때 계정으로 옮길 수 있습니다(기본 켜짐).',
+         '<b>상자 뽑기 보상창</b> — 캐시샵에서 뽑은 보상 카드가 캐시샵 뒤로 가려지던 문제를 고쳤습니다. 뽑는 즉시 머리의 금화·보석 잔액과 버튼 상태가 바뀝니다.',
+         '<b>상자 고르기 · 화면 회전</b> — 캐시샵 안에서 상자를 바꾸면 제목·확률표·가격이 그 상자로 바로 바뀌고, 고른 상자에서 뽑힙니다. 가로 화면과 소프트 회전에서도 보상창·확인 창이 같은 방향으로 열립니다.'
+       ]},
+  en:{ title:'December 15 update — Google sign-in, guest progress carry-over, cash shop gacha fixes',
+       summary:'Sign in with a Google account and keep playing the same save on another device. On your first sign-in you can bring the gold and permanent heroes collected on this device, and the gacha reward window and box picker in the cash shop are fixed.',
+       items:[
+         '<b>Google sign-in</b> — tap <b>Continue with Google</b> on the title screen to start straight away. One account keeps the same progress on every device.',
+         '<b>Bring your guest progress</b> — on your first sign-in you can move the gold, silver and permanent heroes collected on this device into your account (on by default).',
+         '<b>Gacha reward window</b> — reward cards drawn in the cash shop no longer fall behind the shop. The gold and gem balance in the header, and the draw buttons, update the moment you draw.',
+         '<b>Box picker and rotation</b> — switching boxes inside the cash shop now updates the title, odds table and price for that box, and the draw uses the box you picked. On landscape and soft rotation the reward and confirm sheets open the same way round as the shop.'
+       ]}
+ },
  {
   id:'v1214', badge:'update', date:'2026.12.14',
   ko:{ title:'12월 14일 업데이트 — 싱글 AI 자동진행 · 캐시샵 프리미엄 카드 · 카톡 친구 초대·전적 공유',
