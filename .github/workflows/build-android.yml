@@ -26,9 +26,9 @@ on:
         required: false
         default: ''
       version_code:
-        description: '버전 코드 (정수, 예: 4)'
+        description: '버전 코드 (정수) — 비우면 package.json 의 androidVersionCode'
         required: false
-        default: '1'
+        default: ''
 
 permissions:
   contents: read
@@ -179,7 +179,7 @@ jobs:
             echo "### 🏯 아시아 제왕전 — Android 빌드"
             echo ""
             echo "- 앱 ID: \`com.reako.cheonha\`"
-            echo "- 버전: \`${{ inputs.version_name || 'package.json' }}\` / code \`${{ inputs.version_code || '1' }}\`"
+            echo "- 버전: \`${{ inputs.version_name || 'package.json' }}\` / code \`${{ inputs.version_code || 'package.json' }}\`"
             echo "- 서명: $SIGNING_NOTE"
             echo "- Artifacts: \`cheonha-debug-apk\` · \`cheonha-release-aab\`"
           } >> $GITHUB_STEP_SUMMARY

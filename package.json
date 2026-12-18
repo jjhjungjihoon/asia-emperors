@@ -1,6 +1,7 @@
 {
   "name": "cheonha-asia-android",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "androidVersionCode": 2,
   "private": true,
   "description": "아시아 제왕전 — Capacitor Android wrapper for the mini-app build",
   "scripts": {

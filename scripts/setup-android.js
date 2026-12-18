@@ -30,7 +30,7 @@ if (!fs.existsSync(android)) {
 }
 
 const versionName = (process.env.VERSION_NAME || pkg.version || '1.0.0').trim();
-const versionCode = String(parseInt(process.env.VERSION_CODE || '1', 10) || 1);
+const versionCode = String(parseInt(process.env.VERSION_CODE || pkg.androidVersionCode || '1', 10) || 1);
 const compileSdk = String(parseInt(process.env.COMPILE_SDK || '35', 10) || 35);
 const targetSdk = String(parseInt(process.env.TARGET_SDK || compileSdk, 10) || 35);
 
